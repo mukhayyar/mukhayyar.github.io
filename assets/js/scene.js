@@ -37,6 +37,16 @@ function start() {
   scene.fog = new THREE.Fog(0x0c0a09, 6, 11);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
 
+  /* ------------------------------------------------------------ reflections */
+  {
+    const env = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer);
+    env.add(new THREE.Mesh(new THREE.BoxGeometry(10, 6, 10), new THREE.MeshBasicMaterial({ color: 0x1a1c22, side: THREE.BackSide })));
+    const lightPanel = (color, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+    lightPanel(0xffe2c0, 4, 2.2, -3, 2.6, 3); lightPanel(0xbfd4ff, 3, 2, 3.6, 1.6, 2.4); lightPanel(0xfff2e0, 5, 1.2, 0, 2.95, 0); lightPanel(0x6a4a30, 9, 9, 0, -2.9, 0);
+    scene.environment = pm.fromScene(env, 0.035).texture; scene.environmentIntensity = 0.55;
+    pm.dispose();
+  }
+
   /* ------------------------------------------------------------ helpers */
   const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0, ...o });
   const shadow = (m, cast = true, recv = true) => { m.castShadow = cast; m.receiveShadow = recv; return m; };
@@ -71,6 +81,13 @@ function start() {
   };
   const FONT = '"Geist", system-ui, sans-serif', MONO = '"Geist Mono", ui-monospace, monospace';
   const hot = []; // everything that can be clicked
+  // a cable lying along world-space points; `into` makes it part of a group so it moves with it
+  const cable = (pts, r = 0.006, color = 0x121316, into = null) => {
+    if (into) into.updateMatrixWorld(true);
+    const v3 = pts.map(([x, y, z]) => { const p = new THREE.Vector3(x, y, z); return into ? into.worldToLocal(p) : p; });
+    const m = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(v3, false, 'catmullrom', 0.5), 80, r, 8), std(color, { roughness: 0.55 }));
+    (into || scene).add(m); return m;
+  };
   const thing = (group, def) => { group.userData.hs = def; def.group = group; def.base = group.position.clone(); def.lift = 0; hot.push(def); scene.add(group); return group; };
 
   /* ------------------------------------------------------------ room */
@@ -84,14 +101,16 @@ function start() {
     for (let i = 1; i < 4; i++) { g.fillStyle = 'rgba(20,10,5,.45)'; g.fillRect(0, (h / 4) * i, w, 2); }
   });
   wood.wrapS = wood.wrapT = THREE.RepeatWrapping; wood.repeat.set(2.4, 2.4);
-  const desk = mesh(new THREE.BoxGeometry(9, 0.08, 5.4), std(0xffffff, { map: wood, roughness: 0.55 }));
+  const desk = mesh(new THREE.BoxGeometry(9, 0.08, 5.4), std(0xffffff, { map: wood, roughness: 0.42 }));
   desk.position.set(0, -0.04, 1.85); desk.castShadow = false; scene.add(desk);
-  const wall = mesh(new THREE.PlaneGeometry(11, 6), std(0x4a5160, { roughness: 0.95 }));
+  const plaster = paint(512, 512, (g, w, h) => { g.fillStyle = '#4a5160'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26000; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},${Math.random() * 0.035})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); } });
+  plaster.wrapS = plaster.wrapT = THREE.RepeatWrapping; plaster.repeat.set(5, 3);
+  const wall = mesh(new THREE.PlaneGeometry(11, 6), std(0xffffff, { map: plaster, roughness: 0.92 }));
   wall.position.set(0, 1.6, -0.85); wall.castShadow = false; scene.add(wall);
   const skirt = box(9, 0.07, 0.03, std(0x15171a)); skirt.position.set(0, 0.035, -0.83); scene.add(skirt);
 
   /* ------------------------------------------------------------ light */
-  scene.add(new THREE.HemisphereLight(0xa9bbdc, 0x3a2616, 1.25));
+  scene.add(new THREE.HemisphereLight(0xa9bbdc, 0x3a2616, 0.95));
   const wash = new THREE.SpotLight(0xffd9b0, 14, 7, 1.0, 0.9, 1.2); wash.position.set(0.4, 3.1, 1.6); wash.target.position.set(0.4, 1.3, -0.85); scene.add(wash, wash.target);
   const key = new THREE.DirectionalLight(0xffe2c0, 2.6);
   key.position.set(-2.2, 3.4, 2.6); key.castShadow = true;
@@ -139,6 +158,7 @@ function start() {
     screen.position.set(0, 0.72, 0.037); g.add(screen);
     const neck = box(0.1, 0.34, 0.05, dark); neck.position.set(0, 0.2, -0.05); g.add(neck);
     g.add(slab(0.52, 0.3, 0.025, 0.05, dark));
+    const pwr = new THREE.Mesh(new THREE.CircleGeometry(0.006, 12), new THREE.MeshBasicMaterial({ color: 0x7be0a6 })); pwr.position.set(0.7, 0.262, 0.0365); g.add(pwr);
     g.position.set(0, 0, -0.32);
     thing(g, { id: 'projects', label: 'Projects', anchor: new THREE.Vector3(0, 1.26, 0) });
   }
@@ -151,6 +171,7 @@ function start() {
     for (let r = 0; r < 5; r++) for (let c = 0; c < 15; c++) { m.setPosition(-0.42 + c * 0.06, 0.036, -0.115 + r * 0.056); keys.setMatrixAt(n++, m); }
     keys.castShadow = true; g.add(keys);
     g.position.set(0, 0, 0.42); g.rotation.x = 0.02; scene.add(g);
+    cable([[0.3, 0.02, 0.275], [0.34, 0.006, 0.18], [0.3, 0.006, -0.02], [0.16, 0.006, -0.3], [0.08, 0.012, -0.5]], 0.005);
   }
 
   /* ------------------------------------------------------------ rocket → awards */
@@ -199,6 +220,7 @@ function start() {
     const shade = mesh(new THREE.CylinderGeometry(0.05, 0.15, 0.17, 32, 1, true), std(0xff5a2c, { roughness: 0.4, side: THREE.DoubleSide })); shade.position.set(0.47, 0.84, 0); shade.rotation.z = 0.35; g.add(shade);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe9c4 })); bulb.position.set(0.485, 0.8, 0); g.add(bulb);
     g.position.set(-2.0, 0, -0.3); g.rotation.y = -0.85; scene.add(g);
+    cable([[-2.1, 0.012, -0.36], [-2.22, 0.006, -0.5], [-2.2, 0.006, -0.7], [-2.35, 0.006, -0.8], [-2.9, 0.006, -0.8]], 0.006);
   }
 
   /* ------------------------------------------------------------ Yagi antenna → writing */
@@ -215,19 +237,51 @@ function start() {
   }
 
   /* ------------------------------------------------------------ circuit board → services */
+  let heartbeat = null;
   {
-    const g = new THREE.Group(), gold = std(0xd8b25a, { metalness: 0.9, roughness: 0.35 }), black = std(0x111214, { roughness: 0.4 });
-    g.add(slab(0.56, 0.38, 0.014, 0.02, std(0x165c3c, { roughness: 0.45 }), 0.003));
-    const mod = box(0.16, 0.022, 0.12, std(0xbfc4cc, { metalness: 0.9, roughness: 0.3 })); mod.position.set(-0.15, 0.025, -0.08); g.add(mod);
-    [[0.08, -0.06, 0.1, 0.1], [0.19, 0.09, 0.07, 0.05], [-0.04, 0.1, 0.05, 0.05]].forEach(([x, z, w, d]) => { const c = box(w, 0.016, d, black); c.position.set(x, 0.022, z); g.add(c); });
-    const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.008, 0.03, 0.008), gold, 32); const m = new THREE.Matrix4();
-    for (let i = 0; i < 16; i++) { m.setPosition(-0.24 + i * 0.032, 0.028, 0.165); pins.setMatrixAt(i, m); m.setPosition(-0.24 + i * 0.032, 0.028, -0.165); pins.setMatrixAt(16 + i, m); }
-    pins.castShadow = true; g.add(pins);
-    for (let i = 0; i < 3; i++) { const cap = cyl(0.016, 0.016, 0.04, std(0x2b2d33, { roughness: 0.3 }), 16); cap.position.set(0.2 - i * 0.05, 0.014, -0.11); g.add(cap); }
-    for (let i = 0; i < 4; i++) { const led = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.01, 0.01), new THREE.MeshBasicMaterial({ color: [0x7be0a6, 0xff6a3d, 0xffc078, 0x7be0a6][i] })); led.position.set(-0.22 + i * 0.03, 0.02, 0.09); g.add(led); leds.push(led); }
-    const usb = box(0.06, 0.028, 0.05, std(0xbfc4cc, { metalness: 0.9, roughness: 0.3 })); usb.position.set(0.25, 0.028, 0.0); g.add(usb);
+    const g = new THREE.Group(), gold = std(0xd8b25a, { metalness: 1, roughness: 0.3 }), black = std(0x131417, { roughness: 0.35 }), steel = std(0xc4c8cf, { metalness: 1, roughness: 0.28 });
+    g.add(slab(0.56, 0.38, 0.014, 0.02, std(0x124a31, { roughness: 0.5 }), 0.003));
+    const art = paint(1120, 760, (c, w, h) => {
+      c.fillStyle = '#17603f'; c.fillRect(0, 0, w, h);
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      // copper traces: runs with 45° bends, under the solder mask
+      for (let i = 0; i < 46; i++) {
+        let x = 80 + Math.random() * (w - 160), y = 110 + Math.random() * (h - 220);
+        c.strokeStyle = 'rgba(70,170,115,.75)'; c.lineWidth = 3 + (i % 3) * 1.5; c.beginPath(); c.moveTo(x, y);
+        for (let k = 0; k < 4; k++) { const d = 40 + Math.random() * 150, dir = Math.floor(Math.random() * 8) * (Math.PI / 4); x = Math.max(50, Math.min(w - 50, x + Math.cos(dir) * d)); y = Math.max(100, Math.min(h - 100, y + Math.sin(dir) * d)); c.lineTo(x, y); }
+        c.stroke(); c.fillStyle = '#d8b25a'; c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill(); c.fillStyle = '#0d2a1c'; c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill();
+      }
+      // header pads, mounting holes, silkscreen
+      for (let i = 0; i < 16; i++) for (const y of [50, h - 50]) { c.fillStyle = '#d8b25a'; c.beginPath(); c.arc(80 + i * 64, y, 13, 0, 7); c.fill(); }
+      for (const [x, y] of [[34, 34], [w - 34, 34], [34, h - 34], [w - 34, h - 34]]) { c.fillStyle = '#d8b25a'; c.beginPath(); c.arc(x, y, 20, 0, 7); c.fill(); c.fillStyle = '#0a0a0a'; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); }
+      c.fillStyle = 'rgba(240,244,240,.92)'; c.font = `600 30px ${MONO}`; c.fillText('MK-DEV  REV C', 96, h - 96); c.font = `500 20px ${MONO}`; c.fillText('PWR', 112, 500); c.fillText('ACT', 176, 500); c.fillText('5V  GND  TX  RX  SDA  SCL', 500, 96); c.fillText('USB', 720, 132);
+      c.strokeStyle = 'rgba(240,244,240,.8)'; c.lineWidth = 2; c.strokeRect(96, 150, 330, 250); c.strokeRect(560, 250, 210, 210);
+    });
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(0.552, 0.372), std(0xffffff, { map: art, roughness: 0.38, metalness: 0.1 })); top.rotation.x = -PI / 2; top.position.y = 0.0146; top.receiveShadow = true; g.add(top);
+    const mod = box(0.16, 0.022, 0.12, steel); mod.position.set(-0.15, 0.026, -0.05); g.add(mod);
+    const ant = box(0.16, 0.004, 0.04, std(0x0e1512, { roughness: 0.6 })); ant.position.set(-0.15, 0.017, -0.14); g.add(ant);
+    [[0.055, 0.0, 0.1, 0.1], [0.19, 0.09, 0.07, 0.05], [-0.04, 0.11, 0.05, 0.04]].forEach(([x, z, w, d]) => {
+      const c = box(w, 0.014, d, black); c.position.set(x, 0.0215, z); g.add(c);
+      const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.006, 0.004, 0.012), steel, 16), m = new THREE.Matrix4();
+      for (let i = 0; i < 8; i++) { m.setPosition(x - w / 2 + (w / 9) * (i + 1), 0.0165, z - d / 2 - 0.004); legs.setMatrixAt(i, m); m.setPosition(x - w / 2 + (w / 9) * (i + 1), 0.0165, z + d / 2 + 0.004); legs.setMatrixAt(8 + i, m); }
+      g.add(legs);
+    });
+    const hdr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.02, 0.012, 0.02), black, 32), pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.006, 0.034, 0.006), gold, 32), m = new THREE.Matrix4();
+    for (let i = 0; i < 16; i++) for (const [k, z] of [[0, 0.165], [16, -0.165]]) { const x = -0.24 + i * 0.032; m.setPosition(x, 0.02, z); hdr.setMatrixAt(k + i, m); m.setPosition(x, 0.034, z); pins.setMatrixAt(k + i, m); }
+    pins.castShadow = true; g.add(hdr, pins);
+    for (let i = 0; i < 2; i++) { const cap = cyl(0.016, 0.016, 0.04, std(0x24262b, { roughness: 0.25, metalness: 0.4 }), 20); cap.position.set(0.21 - i * 0.05, 0.014, -0.1); g.add(cap); const lid = cyl(0.0155, 0.0155, 0.002, steel, 20); lid.position.set(0.21 - i * 0.05, 0.054, -0.1); g.add(lid); }
+    const btn = box(0.03, 0.012, 0.03, steel); btn.position.set(0.215, 0.02, 0.0); g.add(btn); const nub = cyl(0.008, 0.008, 0.008, black, 12); nub.position.set(0.215, 0.026, 0.0); g.add(nub);
+    // lights: power is steady, activity beats; everything else stays dark
+    const ledBody = (x, color) => { const b = box(0.014, 0.008, 0.009, std(0xe9ecef, { roughness: 0.4 })); b.position.set(x, 0.0185, 0.07); g.add(b); const l = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.0085, 0.007), new THREE.MeshBasicMaterial({ color })); l.position.set(x, 0.019, 0.07); g.add(l); return l; };
+    ledBody(-0.215, 0x7be0a6); heartbeat = ledBody(-0.185, 0xff8a3d);
+    // the USB socket on the back edge, with a plug in it
+    const usb = box(0.05, 0.02, 0.045, steel); usb.position.set(0.1, 0.0245, -0.168); g.add(usb);
+    const plug = box(0.05, 0.024, 0.07, black); plug.position.set(0.1, 0.0245, -0.225); g.add(plug);
+    const boot = cyl(0.009, 0.014, 0.035, black, 12); boot.rotation.x = -PI / 2; boot.position.set(0.1, 0.0245, -0.26); g.add(boot);
     g.position.set(-0.72, 0, 0.92); g.rotation.y = 0.32;
     thing(g, { id: 'services', label: 'Services', anchor: new THREE.Vector3(-0.12, 0.1, 0.1) });
+    // power: the cable runs behind the keyboard to the back of the monitor
+    cable([[-0.707, 0.0245, 0.655], [-0.74, 0.02, 0.56], [-0.72, 0.007, 0.4], [-0.56, 0.007, 0.16], [-0.34, 0.007, -0.12], [-0.16, 0.007, -0.36], [-0.06, 0.014, -0.5]], 0.0065, 0x121316, g);
   }
 
   /* ------------------------------------------------------------ mug → FAQ */
@@ -407,7 +461,10 @@ function start() {
       d.group.scale.setScalar(1 + d.lift * 0.045);
       if (d.quiet) d.group.position.z = d.base.z + d.lift * 0.03;
     });
-    if (!still) leds.forEach((l, i) => { l.visible = Math.sin(t * (2 + (i % 3)) + i * 1.7) > -0.3; });
+    if (!still) {
+      leds.forEach((l, i) => { l.visible = i === 0 ? (t % 2) < 0.12 : i === 2; });
+      if (heartbeat) { const b = t % 1.2; heartbeat.visible = b < 0.08 || (b > 0.2 && b < 0.28); }
+    }
     renderer.render(scene, camera);
     tags.forEach((d) => {
       v.copy(d.anchor).add(d.group.position).project(camera);
