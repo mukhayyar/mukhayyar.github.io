@@ -348,6 +348,7 @@ function start() {
   /* ------------------------------------------------------------ camera + interaction */
   let W = 1, H = 1, dist = 3.6, panRange = 0, pan = 0, panTo = 0;
   const mouse = new THREE.Vector2(0, 0), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const v = new THREE.Vector3();
   let hover = null, winsOpen = 0, focus = null, zoom = 0, lookX = 0, lookY = 0.74;
   const resize = () => {
     W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
@@ -368,7 +369,7 @@ function start() {
     let o = hit.object; while (o && !o.userData.hs) o = o.parent;
     return o ? o.userData.hs : null;
   };
-  const open = (d) => { focus = d; send('deck:open', { id: d.id, project: d.project }); document.getElementById('hint').classList.add('is-off'); };
+  const open = (d) => { focus = d; v.copy(d.anchor).add(d.group.position).project(camera); send('deck:open', { id: d.id, project: d.project, origin: { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H + 30 } }); document.getElementById('hint').classList.add('is-off'); };
   let down = null;
   canvas.addEventListener('pointermove', (e) => {
     mouse.set((e.clientX / W) * 2 - 1, (e.clientY / H) * 2 - 1);
@@ -386,7 +387,7 @@ function start() {
   setTimeout(() => document.getElementById('hint').classList.add('is-off'), 9000);
 
   /* ------------------------------------------------------------ loop */
-  const v = new THREE.Vector3(), clock = new THREE.Clock();
+  const clock = new THREE.Clock();
   let first = true;
   const frame = () => {
     requestAnimationFrame(frame);

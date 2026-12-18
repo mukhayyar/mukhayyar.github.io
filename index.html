@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218e">
+  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218f">
   <script>document.documentElement.classList.replace('no-js','js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mukhayyar.my.id/#me","name":"Muhammad Tsaqif Mukhayyar","alternateName":"Tsaqif Mukhayyar","url":"https://mukhayyar.my.id/","jobTitle":"Product Engineer","email":"mailto:m3g3nz2@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Surabaya","addressCountry":"ID"},"sameAs":["https://linkedin.com/in/tsaqifmukhayyar","https://github.com/mukhayyar","https://cal.com/tsaqif-mukhayyar"],"knowsAbout":["Web development","Mobile apps","AI features","Computer vision","Embedded firmware","Cloud infrastructure"],"makesOffer":[{"@type":"Offer","name":"Consult call","price":"100","priceCurrency":"USD"},{"@type":"Offer","name":"AI feature","priceSpecification":{"@type":"PriceSpecification","minPrice":"1500","priceCurrency":"USD"}},{"@type":"Offer","name":"MVP build","priceSpecification":{"@type":"PriceSpecification","minPrice":"3000","priceCurrency":"USD"}},{"@type":"Offer","name":"Part-time engineer","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"1500","priceCurrency":"USD","unitText":"month"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kind of projects are a good fit?","acceptedAnswer":{"@type":"Answer","text":"New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware, even better."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Book a free 30-minute intro call. If it is a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it."}},{"@type":"Question","name":"Who owns the code?","acceptedAnswer":{"@type":"Answer","text":"You do. The code lives in your repository from day one, and everything built for you is yours once it is paid for."}}]}]}</script>
 </head>
@@ -77,8 +77,9 @@
   <a href="/classic/">Classic site</a>
 </nav>
 
+<div class="shade" id="shade"></div>
 <div class="wins" id="wins">
-  <section class="win win--wide" id="win-projects" hidden aria-label="Projects"><header class="win__h"><h2>Projects <span id="pl-count">-- / --</span></h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b main__b">
+  <section class="win win--wide" id="win-projects" data-from="On the monitor" hidden aria-label="Projects"><header class="win__h"><h2 data-from="On the monitor">Projects <span id="pl-count">-- / --</span></h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b main__b">
     <div class="pl">
       <div class="pl__head"><p class="pl__kind" id="pl-kind">Loading</p><h3 class="pl__name" id="pl-name">—</h3></div>
       <div class="pl__nav"><button type="button" class="ic" id="pl-prev" aria-label="Previous project">◀</button><button type="button" class="ic" id="pl-next" aria-label="Next project">▶</button></div>
@@ -90,7 +91,7 @@
     <ul class="bay" id="bay" aria-label="All projects"></ul>
   </div></section>
 
-  <section class="win" id="win-about" hidden aria-label="About"><header class="win__h"><h2>About</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+  <section class="win win--paper" id="win-about" data-from="From the notebook" hidden aria-label="About"><header class="win__h"><h2 data-from="From the notebook">About</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
     <p class="lead">I’m Tsaqif Mukhayyar, a product engineer in Surabaya. I help founders and teams go from an idea to a product people use — scoped, built and shipped by one engineer, down to the firmware when it touches hardware.</p>
     <p>Engineer across software, hardware and research: deep in software, deep in hardware, with systems thinking connecting them. I led EEPISAT, a 20+ person CanSat team, to 3rd place at the AAS CanSat Competition in the USA.</p>
     <dl class="kv"><div><dt>Education</dt><dd>B.ASc Informatics Engineering, Politeknik Elektronika Negeri Surabaya (PENS), 2022 – 2026</dd></div><div><dt>Languages</dt><dd>Indonesian (native) · English (professional)</dd></div><div><dt>Open to</dt><dd>Deep tech, aerospace, computer vision, first-principles engineering</dd></div></dl>
@@ -106,7 +107,7 @@
     <p><a class="btn" href="/me/">Read the long version</a></p>
   </div></section>
 
-  <section class="win" id="win-services" hidden aria-label="Services"><header class="win__h"><h2>Services</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+  <section class="win win--paper" id="win-services" data-from="From the circuit board" hidden aria-label="Services"><header class="win__h"><h2 data-from="From the circuit board">Services</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
     <div class="cards">
       <article><h3>01 · Web &amp; mobile apps</h3><p>MVPs and production apps, from the first screen to deploy.</p><ul><li>Product scoping &amp; user flows</li><li>Web and mobile front ends</li><li>APIs, databases, auth, payments</li><li>CI/CD, hosting, monitoring</li></ul><p class="dim">React · Next.js · Flutter · FastAPI · Hono · PostgreSQL</p></article>
       <article><h3>02 · AI features</h3><p>AI that does real work inside your product — measured, not just demoed.</p><ul><li>Chat and search over your data</li><li>Plain-language analytics (NL → SQL → charts)</li><li>Document and data extraction</li><li>Computer vision on the device</li></ul><p class="dim">LLMs · tool calling · RAG · CLIP · Python</p></article>
@@ -117,7 +118,7 @@
     <ol class="steps"><li><b>Intro call</b> Free, 30 minutes. We talk about the problem and the people it’s for, not the stack.</li><li><b>Plan</b> A short written plan: what we build first, the milestones and a price.</li><li><b>Build</b> Weekly demos you can click, code in your repository from day one, written updates.</li><li><b>Launch</b> Deployed to production with docs and a handover call. I stay reachable for fixes.</li></ol>
   </div></section>
 
-  <section class="win" id="win-pricing" hidden aria-label="Pricing"><header class="win__h"><h2>Pricing · USD</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+  <section class="win win--paper" id="win-pricing" data-from="From the price card" hidden aria-label="Pricing"><header class="win__h"><h2 data-from="From the price card">Pricing · USD</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
     <div class="cards cards--4">
       <article><h3>Consult call</h3><p class="price">$100 <small>/ session</small></p><p>An hour on your stack, architecture, a vendor quote or a build-vs-buy decision.</p><p><a class="btn" href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">Book a session</a></p></article>
       <article><h3>AI feature</h3><p class="price"><small>from</small> $1,500</p><p>One AI capability in a product you already run — a working prototype first, an evaluation set, deployed into your stack.</p><p><a class="btn" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Discuss your feature</a></p></article>
@@ -127,11 +128,11 @@
     <p class="dim">Prices in USD, excluding third-party costs (hosting, APIs, hardware). Every project starts with a free 30-minute intro call.</p>
   </div></section>
 
-  <section class="win" id="win-experience" hidden aria-label="Experience"><header class="win__h"><h2>Experience</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-exp"></div></section>
-  <section class="win" id="win-awards" hidden aria-label="Awards"><header class="win__h"><h2>Awards &amp; talks</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-awd"></div></section>
-  <section class="win" id="win-writing" hidden aria-label="Writing"><header class="win__h"><h2>Writing</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-wrt"></div></section>
+  <section class="win win--paper" id="win-experience" data-from="From the CanSat" hidden aria-label="Experience"><header class="win__h"><h2 data-from="From the CanSat">Experience</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-exp"></div></section>
+  <section class="win win--paper" id="win-awards" data-from="From the rocket" hidden aria-label="Awards"><header class="win__h"><h2 data-from="From the rocket">Awards &amp; talks</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-awd"></div></section>
+  <section class="win win--paper" id="win-writing" data-from="From the antenna" hidden aria-label="Writing"><header class="win__h"><h2 data-from="From the antenna">Writing</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-wrt"></div></section>
 
-  <section class="win" id="win-faq" hidden aria-label="FAQ"><header class="win__h"><h2>FAQ</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b faq">
+  <section class="win win--paper" id="win-faq" data-from="Over coffee" hidden aria-label="FAQ"><header class="win__h"><h2 data-from="Over coffee">FAQ</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b faq">
     <h3>What kind of projects are a good fit?</h3><p>New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware — sensors, devices, radios — even better.</p>
     <h3>How do we start?</h3><p>Book a free 30-minute intro call. If it’s a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it.</p>
     <h3>How does pricing work?</h3><p>The prices are starting points. Fixed-scope work gets a fixed quote after the intro call; ongoing work is billed monthly.</p>
@@ -140,14 +141,14 @@
     <h3>Can you also do the hardware side?</h3><p>Yes. I’ve written flight firmware for CanSats and rockets, built ground stations and a 4 km radio link, and run computer vision on a Raspberry Pi.</p>
   </div></section>
 
-  <section class="win" id="win-contact" hidden aria-label="Contact"><header class="win__h"><h2>Contact</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+  <section class="win win--paper" id="win-contact" data-from="From the phone" hidden aria-label="Contact"><header class="win__h"><h2 data-from="From the phone">Contact</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
     <p class="lead">Have an idea? Let’s ship it. Replies within a day.</p>
     <p class="op__cta"><a class="btn btn--hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Book a free intro call</a><a class="btn" href="mailto:m3g3nz2@gmail.com">m3g3nz2@gmail.com</a></p>
     <p><a href="https://github.com/mukhayyar" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">cal.com/tsaqif-mukhayyar</a></p>
   </div></section>
 </div>
 <noscript><p style="padding:16px;color:#f3e9dc">This page needs JavaScript. <a href="/classic/" style="color:#ffb86b">Open the classic site</a>.</p></noscript>
-<script src="/assets/js/deck.js?v=20261218e" defer></script>
-<script type="module" src="/assets/js/scene.js?v=20261218e"></script>
+<script src="/assets/js/deck.js?v=20261218f" defer></script>
+<script type="module" src="/assets/js/scene.js?v=20261218f"></script>
 </body>
 </html>

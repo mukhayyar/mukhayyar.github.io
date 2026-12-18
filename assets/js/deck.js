@@ -1,7 +1,7 @@
 /* Mission-control home page: project display, clocks, globe, windows. */
 (() => {
   'use strict';
-  const V = '20261218e';
+  const V = '20261218f';
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = (n) => String(n).padStart(2, '0');
@@ -57,20 +57,34 @@
   const dockBtn = (id) => $(`.dock [data-win="${id}"]`);
   const front = (w) => { w.style.zIndex = ++z; open = open.filter((x) => x !== w).concat(w); };
   const tell = () => dispatchEvent(new CustomEvent('deck:wins', { detail: { open: open.map((w) => w.id.slice(4)) } }));
-  const closeWin = (w) => { w.hidden = true; open = open.filter((x) => x !== w); dockBtn(w.id.slice(4))?.setAttribute('aria-pressed', 'false'); tell(); };
-  const openWin = (id, keep) => {
+  const shade = $('#shade');
+  const closeWin = (w) => {
+    if (w.hidden || w.classList.contains('is-closing')) return;
+    open = open.filter((x) => x !== w); dockBtn(w.id.slice(4))?.setAttribute('aria-pressed', 'false');
+    shade.classList.toggle('is-on', open.length > 0);
+    w.classList.add('is-closing');
+    setTimeout(() => { w.hidden = true; w.classList.remove('is-closing'); }, still ? 0 : 190);
+    tell();
+  };
+  // one sheet at a time; it flies out of the thing that was clicked (origin, in screen pixels)
+  const openWin = (id, keep, origin) => {
     const w = $(`#win-${id}`); if (!w) return;
-    if (!w.hidden) { if (keep) front(w); else closeWin(w); return; }
-    const n = open.length;
-    w.style.transform = `translate(calc(-50% + ${n * 26}px), calc(-50% + ${n * 22}px))`;
-    w.dataset.dx = n * 26; w.dataset.dy = n * 22;
-    w.hidden = false; front(w); dockBtn(id)?.setAttribute('aria-pressed', 'true');
+    if (!w.hidden && !w.classList.contains('is-closing')) { if (!keep) closeWin(w); return; }
+    open.slice().forEach(closeWin);
+    w.classList.remove('is-closing');
+    const o = origin || { x: innerWidth / 2, y: innerHeight * 0.8 };
+    w.style.setProperty('--ox', `${Math.round(o.x - innerWidth / 2)}px`); w.style.setProperty('--oy', `${Math.round(o.y - innerHeight * 0.47)}px`);
+    w.style.transform = ''; w.dataset.dx = 0; w.dataset.dy = 0;
+    w.hidden = true; void w.offsetWidth; w.hidden = false; // restart the entrance
+    $('.win__b', w).scrollTop = 0;
+    front(w); dockBtn(id)?.setAttribute('aria-pressed', 'true'); shade.classList.add('is-on');
     $('.win__x', w).focus({ preventScroll: true });
     tell();
   };
+  shade.addEventListener('click', () => open.slice().forEach(closeWin));
   // the 3D scene asks for windows and projects through these
-  addEventListener('deck:open', (e) => { if (e.detail.project != null) show(e.detail.project, true); openWin(e.detail.id, true); });
-  document.querySelectorAll('.dock [data-win]').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => openWin(b.dataset.win)); });
+  addEventListener('deck:open', (e) => { if (e.detail.project != null) show(e.detail.project, true); openWin(e.detail.id, true, e.detail.origin); });
+  document.querySelectorAll('.dock [data-win]').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { const r = b.getBoundingClientRect(); openWin(b.dataset.win, false, { x: r.left + r.width / 2, y: r.top }); }); });
   document.querySelectorAll('.win').forEach((w) => {
     $('.win__x', w).addEventListener('click', () => { closeWin(w); dockBtn(w.id.slice(4))?.focus(); });
     w.addEventListener('pointerdown', () => front(w));
