@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218f">
+  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218h">
   <script>document.documentElement.classList.replace('no-js','js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mukhayyar.my.id/#me","name":"Muhammad Tsaqif Mukhayyar","alternateName":"Tsaqif Mukhayyar","url":"https://mukhayyar.my.id/","jobTitle":"Product Engineer","email":"mailto:m3g3nz2@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Surabaya","addressCountry":"ID"},"sameAs":["https://linkedin.com/in/tsaqifmukhayyar","https://github.com/mukhayyar","https://cal.com/tsaqif-mukhayyar"],"knowsAbout":["Web development","Mobile apps","AI features","Computer vision","Embedded firmware","Cloud infrastructure"],"makesOffer":[{"@type":"Offer","name":"Consult call","price":"100","priceCurrency":"USD"},{"@type":"Offer","name":"AI feature","priceSpecification":{"@type":"PriceSpecification","minPrice":"1500","priceCurrency":"USD"}},{"@type":"Offer","name":"MVP build","priceSpecification":{"@type":"PriceSpecification","minPrice":"3000","priceCurrency":"USD"}},{"@type":"Offer","name":"Part-time engineer","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"1500","priceCurrency":"USD","unitText":"month"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kind of projects are a good fit?","acceptedAnswer":{"@type":"Answer","text":"New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware, even better."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Book a free 30-minute intro call. If it is a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it."}},{"@type":"Question","name":"Who owns the code?","acceptedAnswer":{"@type":"Answer","text":"You do. The code lives in your repository from day one, and everything built for you is yours once it is paid for."}}]}]}</script>
 </head>
@@ -65,6 +65,7 @@
 <nav class="dock" aria-label="Sections">
   <button type="button" data-win="projects">Projects</button>
   <button type="button" data-win="about">About</button>
+  <button type="button" data-win="toolbox">Toolbox</button>
   <button type="button" data-win="services">Services</button>
   <button type="button" data-win="pricing">Pricing</button>
   <button type="button" data-win="experience">Experience</button>
@@ -91,31 +92,45 @@
     <ul class="bay" id="bay" aria-label="All projects"></ul>
   </div></section>
 
-  <section class="win win--paper" id="win-about" data-from="From the notebook" hidden aria-label="About"><header class="win__h"><h2 data-from="From the notebook">About</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
-    <p class="lead">I’m Tsaqif Mukhayyar, a product engineer in Surabaya. I help founders and teams go from an idea to a product people use — scoped, built and shipped by one engineer, down to the firmware when it touches hardware.</p>
-    <p>Engineer across software, hardware and research: deep in software, deep in hardware, with systems thinking connecting them. I led EEPISAT, a 20+ person CanSat team, to 3rd place at the AAS CanSat Competition in the USA.</p>
-    <dl class="kv"><div><dt>Education</dt><dd>B.ASc Informatics Engineering, Politeknik Elektronika Negeri Surabaya (PENS), 2022 – 2026</dd></div><div><dt>Languages</dt><dd>Indonesian (native) · English (professional)</dd></div><div><dt>Open to</dt><dd>Deep tech, aerospace, computer vision, first-principles engineering</dd></div></dl>
-    <h3 class="sub">Flight record</h3>
-    <ul class="stats">
-      <li><b>3RD ×2</b><span>AAS CanSat, USA ’23 ’26</span></li>
-      <li><b>BEST ROCKET</b><span>TEKNOFEST ’26</span></li>
-      <li><b>−90%</b><span>page load, legacy rebuild</span></li>
-      <li><b>45 → 5 MIN</b><span>OTA rollout per device</span></li>
-      <li><b>4.2 KM</b><span>radio link, $15 antenna</span></li>
-      <li><b>IEEE ’26</b><span>edge vision paper</span></li>
+  <section class="win win--paper" id="win-about" data-from="From the notebook" hidden aria-label="About me"><header class="win__h"><h2 data-from="From the notebook">About me</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+    <p class="lead">I’m Tsaqif Mukhayyar, a product engineer in Surabaya. I take a product from an idea to something people use — scoped, built and shipped by one engineer, down to the firmware when it touches hardware.</p>
+    <ul class="trio">
+      <li><i data-ico="app"></i><b>Software</b><span>Web and mobile apps, APIs, AI features, the cloud they run on.</span></li>
+      <li><i data-ico="chip"></i><b>Hardware</b><span>Firmware, sensors, radio links, ground stations, flight-tested.</span></li>
+      <li><i data-ico="doc"></i><b>Research</b><span>Edge computer vision; a paper at IEEE GCCE 2026.</span></li>
     </ul>
-    <p><a class="btn" href="/me/">Read the long version</a></p>
+    <ul class="facts">
+      <li><i data-ico="pin"></i><span>Base</span><b>Surabaya, Indonesia · UTC+7</b></li>
+      <li><i data-ico="cap"></i><span>Education</span><b>B.ASc Informatics Engineering, PENS · 2022 – 2026</b></li>
+      <li><i data-ico="globe"></i><span>Languages</span><b>Indonesian (native) · English (professional)</b></li>
+      <li><i data-ico="spark"></i><span>Open to</span><b>Deep tech, aerospace, computer vision</b></li>
+    </ul>
+    <h3 class="sub">Flight record</h3>
+    <ul class="stats stats--ico">
+      <li><i data-ico="trophy"></i><b>3rd ×2</b><span>AAS CanSat Competition, USA ’23 and ’26</span></li>
+      <li><i data-ico="rocket"></i><b>Best Rocket</b><span>TEKNOFEST ’26, Turkey</span></li>
+      <li><i data-ico="user"></i><b>20+ people</b><span>CanSat team I led: software, avionics, mechanical</span></li>
+      <li><i data-ico="gauge"></i><b>−90%</b><span>page load after a legacy rebuild</span></li>
+      <li><i data-ico="bolt"></i><b>45 → 5 min</b><span>update rollout per edge device</span></li>
+      <li><i data-ico="radio"></i><b>4.2 km</b><span>radio link on a $15 homemade antenna</span></li>
+    </ul>
+    <p class="op__cta"><button type="button" class="btn btn--hot" data-open="toolbox">Open my toolbox</button><button type="button" class="btn" data-open="experience">See experience</button><a class="btn" href="/me/">The long version</a></p>
   </div></section>
 
-  <section class="win win--paper" id="win-services" data-from="From the circuit board" hidden aria-label="Services"><header class="win__h"><h2 data-from="From the circuit board">Services</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+  <section class="win win--paper win--big" id="win-services" data-from="From the circuit board" hidden aria-label="Services"><header class="win__h"><h2 data-from="From the circuit board">Services</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
     <div class="cards">
-      <article><h3>01 · Web &amp; mobile apps</h3><p>MVPs and production apps, from the first screen to deploy.</p><ul><li>Product scoping &amp; user flows</li><li>Web and mobile front ends</li><li>APIs, databases, auth, payments</li><li>CI/CD, hosting, monitoring</li></ul><p class="dim">React · Next.js · Flutter · FastAPI · Hono · PostgreSQL</p></article>
-      <article><h3>02 · AI features</h3><p>AI that does real work inside your product — measured, not just demoed.</p><ul><li>Chat and search over your data</li><li>Plain-language analytics (NL → SQL → charts)</li><li>Document and data extraction</li><li>Computer vision on the device</li></ul><p class="dim">LLMs · tool calling · RAG · CLIP · Python</p></article>
-      <article><h3>03 · Modernize &amp; scale</h3><p>Legacy apps rebuilt on a modern stack — faster, and easier to change.</p><ul><li>Step-by-step rewrites, no big bang</li><li>Performance work (LCP −90% on a defense app)</li><li>Docker, CI/CD and OTA for device fleets</li><li>Reliability and cloud costs</li></ul><p class="dim">Docker · GitHub Actions · Cloudflare · GCP · AWS</p></article>
+      <article><i class="badge" data-ico="app"></i><h3>Web &amp; mobile apps</h3><p>MVPs and production apps, from the first screen to deploy.</p><ul class="ticks"><li>Product scoping &amp; user flows</li><li>Web and mobile front ends</li><li>APIs, databases, auth, payments</li><li>CI/CD, hosting, monitoring</li></ul><p class="dim small">React · Next.js · Flutter · FastAPI · Hono · PostgreSQL</p></article>
+      <article><i class="badge" data-ico="spark"></i><h3>AI features</h3><p>AI that does real work inside your product — measured, not just demoed.</p><ul class="ticks"><li>Chat and search over your data</li><li>Plain-language analytics (NL → SQL → charts)</li><li>Document and data extraction</li><li>Computer vision on the device</li></ul><p class="dim small">LLMs · tool calling · RAG · CLIP · Python</p></article>
+      <article><i class="badge" data-ico="refresh"></i><h3>Modernize &amp; scale</h3><p>Legacy apps rebuilt on a modern stack — faster, and easier to change.</p><ul class="ticks"><li>Step-by-step rewrites, no big bang</li><li>Performance work (page load −90% on a defense app)</li><li>Docker, CI/CD and OTA for device fleets</li><li>Reliability and cloud costs</li></ul><p class="dim small">Docker · GitHub Actions · Cloudflare · GCP · AWS</p></article>
     </div>
-    <p><b>It touches hardware?</b> I write that part too — firmware for ESP32, Teensy and Raspberry Pi, sensors, radios and ground stations. Flight-tested on CanSats and rockets.</p>
-    <h3 class="sub">How I work</h3>
-    <ol class="steps"><li><b>Intro call</b> Free, 30 minutes. We talk about the problem and the people it’s for, not the stack.</li><li><b>Plan</b> A short written plan: what we build first, the milestones and a price.</li><li><b>Build</b> Weekly demos you can click, code in your repository from day one, written updates.</li><li><b>Launch</b> Deployed to production with docs and a handover call. I stay reachable for fixes.</li></ol>
+    <p class="note"><i data-ico="chip"></i><span><b>It touches hardware?</b> I write that part too — firmware for ESP32, Teensy and Raspberry Pi, sensors, radios and ground stations. Flight-tested on CanSats and rockets.</span></p>
+    <h3 class="sub">How a project runs</h3>
+    <ol class="track">
+      <li><b>Intro call</b><span>Free, 30 minutes. The problem and the people it’s for, not the stack.</span></li>
+      <li><b>Plan</b><span>A short written plan: what we build first, milestones, a price.</span></li>
+      <li><b>Build</b><span>Weekly demos you can click, code in your repository from day one.</span></li>
+      <li><b>Launch</b><span>In production with docs and a handover call. I stay reachable.</span></li>
+    </ol>
   </div></section>
 
   <section class="win win--paper" id="win-pricing" data-from="From the price card" hidden aria-label="Pricing"><header class="win__h"><h2 data-from="From the price card">Pricing · USD</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
@@ -128,27 +143,36 @@
     <p class="dim">Prices in USD, excluding third-party costs (hosting, APIs, hardware). Every project starts with a free 30-minute intro call.</p>
   </div></section>
 
-  <section class="win win--paper" id="win-experience" data-from="From the CanSat" hidden aria-label="Experience"><header class="win__h"><h2 data-from="From the CanSat">Experience</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-exp"></div></section>
-  <section class="win win--paper" id="win-awards" data-from="From the rocket" hidden aria-label="Awards"><header class="win__h"><h2 data-from="From the rocket">Awards &amp; talks</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-awd"></div></section>
+  <section class="win win--paper win--big" id="win-toolbox" data-from="From the keyboard" hidden aria-label="Toolbox"><header class="win__h"><h2 data-from="From the keyboard">Toolbox</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-tools"></div></section>
+  <section class="win win--paper win--big" id="win-experience" data-from="From the CanSat" hidden aria-label="Experience"><header class="win__h"><h2 data-from="From the CanSat">Experience</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-exp"></div></section>
+  <section class="win win--paper win--big" id="win-awards" data-from="From the rocket" hidden aria-label="Awards"><header class="win__h"><h2 data-from="From the rocket">Awards &amp; talks</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-awd"></div></section>
   <section class="win win--paper" id="win-writing" data-from="From the antenna" hidden aria-label="Writing"><header class="win__h"><h2 data-from="From the antenna">Writing</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-wrt"></div></section>
 
-  <section class="win win--paper" id="win-faq" data-from="Over coffee" hidden aria-label="FAQ"><header class="win__h"><h2 data-from="Over coffee">FAQ</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b faq">
-    <h3>What kind of projects are a good fit?</h3><p>New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware — sensors, devices, radios — even better.</p>
-    <h3>How do we start?</h3><p>Book a free 30-minute intro call. If it’s a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it.</p>
-    <h3>How does pricing work?</h3><p>The prices are starting points. Fixed-scope work gets a fixed quote after the intro call; ongoing work is billed monthly.</p>
-    <h3>You’re in Indonesia — how does remote work go?</h3><p>I work from Surabaya (UTC+7) with clients anywhere. My day overlaps with Asia and Australia, and with Europe in the afternoon. Updates are written, so nothing waits on a meeting.</p>
-    <h3>Who owns the code?</h3><p>You do. The code lives in your repository from day one, and everything built for you is yours once it’s paid for. Happy to sign an NDA before we talk details.</p>
-    <h3>Can you also do the hardware side?</h3><p>Yes. I’ve written flight firmware for CanSats and rockets, built ground stations and a 4 km radio link, and run computer vision on a Raspberry Pi.</p>
+  <section class="win win--paper" id="win-faq" data-from="Over coffee" hidden aria-label="Questions people ask"><header class="win__h"><h2 data-from="Over coffee">Questions people ask</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+    <div class="qa">
+      <details open><summary>What kind of projects are a good fit?</summary><p>New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware — sensors, devices, radios — even better.</p></details>
+      <details><summary>How do we start?</summary><p>Book a free 30-minute intro call. If it’s a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it.</p></details>
+      <details><summary>How does pricing work?</summary><p>The prices are starting points. Fixed-scope work gets a fixed quote after the intro call; ongoing work is billed monthly. Prices are in USD and exclude third-party costs such as hosting and APIs.</p></details>
+      <details><summary>You’re in Indonesia — how does remote work go?</summary><p>I work from Surabaya (UTC+7) with clients anywhere. My day overlaps with Asia and Australia, and with Europe in the afternoon. Updates are written, so nothing waits on a meeting.</p></details>
+      <details><summary>Who owns the code?</summary><p>You do. The code lives in your repository from day one, and everything built for you is yours once it’s paid for. Happy to sign an NDA before we talk details.</p></details>
+      <details><summary>Can you also do the hardware side?</summary><p>Yes. I’ve written flight firmware for CanSats and rockets, built ground stations and a 4 km radio link, and run computer vision on a Raspberry Pi.</p></details>
+    </div>
+    <p class="note"><i data-ico="mail"></i><span>Something else? <a href="mailto:m3g3nz2@gmail.com">Email me</a> or <a href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">book a free call</a>.</span></p>
   </div></section>
 
-  <section class="win win--paper" id="win-contact" data-from="From the phone" hidden aria-label="Contact"><header class="win__h"><h2 data-from="From the phone">Contact</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
-    <p class="lead">Have an idea? Let’s ship it. Replies within a day.</p>
-    <p class="op__cta"><a class="btn btn--hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Book a free intro call</a><a class="btn" href="mailto:m3g3nz2@gmail.com">m3g3nz2@gmail.com</a></p>
-    <p><a href="https://github.com/mukhayyar" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">cal.com/tsaqif-mukhayyar</a></p>
+  <section class="win win--paper" id="win-contact" data-from="From the phone" hidden aria-label="Let’s ship it"><header class="win__h"><h2 data-from="From the phone">Let’s ship it</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+    <p class="lead">Have an idea? Tell me about it. The first call is free and you leave with a clear next step — even if it isn’t me.</p>
+    <ul class="chan">
+      <li><a class="hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener"><i data-ico="cal"></i><b>Book a free intro call</b><span>30 minutes, video</span></a></li>
+      <li><a href="mailto:m3g3nz2@gmail.com"><i data-ico="mail"></i><b>Email</b><span>m3g3nz2@gmail.com</span></a></li>
+      <li><a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener"><i data-ico="user"></i><b>LinkedIn</b><span>in/tsaqifmukhayyar</span></a></li>
+      <li><a href="https://github.com/mukhayyar" target="_blank" rel="noopener"><i data-ico="code"></i><b>GitHub</b><span>github.com/mukhayyar</span></a></li>
+    </ul>
+    <p class="note"><i data-ico="clock"></i><span>It is <b id="clk-wib2">--:--</b> in Surabaya (UTC+7). I reply within a day; my hours overlap with Asia, Australia and Europe’s afternoon.</span></p>
   </div></section>
 </div>
 <noscript><p style="padding:16px;color:#f3e9dc">This page needs JavaScript. <a href="/classic/" style="color:#ffb86b">Open the classic site</a>.</p></noscript>
-<script src="/assets/js/deck.js?v=20261218f" defer></script>
-<script type="module" src="/assets/js/scene.js?v=20261218g"></script>
+<script src="/assets/js/deck.js?v=20261218h" defer></script>
+<script type="module" src="/assets/js/scene.js?v=20261218h"></script>
 </body>
 </html>

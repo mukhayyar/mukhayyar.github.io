@@ -1,7 +1,7 @@
 /* Mission-control home page: project display, clocks, globe, windows. */
 (() => {
   'use strict';
-  const V = '20261218f';
+  const V = '20261218h';
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = (n) => String(n).padStart(2, '0');
@@ -11,8 +11,36 @@
 
   /* ------------------------------------------------------------ clock */
   const fWib = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false });
-  const tick = () => { $('#clk-wib').textContent = fWib.format(new Date()); };
+  const tick = () => { const t = fWib.format(new Date()); $('#clk-wib').textContent = t; const b = $('#clk-wib2'); if (b) b.textContent = t; };
   tick(); setInterval(tick, 15000);
+
+  /* ------------------------------------------------------------ icons */
+  const ICO = {
+    pin: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z M12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+    cap: 'M2 9l10-5 10 5-10 5-10-5z M6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500 M22 9v6',
+    globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.500 2.500 3.800 5.500 3.800 9s-1.300 6.500-3.800 9c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z',
+    spark: 'M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800L12 3z M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z',
+    trophy: 'M8 4h8v5a4 4 0 0 1-8 0V4z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M8 20h8 M9.500 17h5',
+    rocket: 'M12 3c3 2 5 5.500 5 9.500L15 16H9l-2-3.500C7 8.500 9 5 12 3z M12 10.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z M9 16l-2 4 3-1.500 M15 16l2 4-3-1.500',
+    gauge: 'M4 16a8 8 0 1 1 16 0 M12 16l4-6 M3 20h18',
+    radio: 'M12 13a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z M8.500 15a5 5 0 0 1 0-7 M15.500 8a5 5 0 0 1 0 7 M5.500 18a9 9 0 0 1 0-13 M18.500 5a9 9 0 0 1 0 13 M12 13v8',
+    doc: 'M7 3h7l4 4v14H7V3z M14 3v4h4 M10 12h5 M10 16h5',
+    clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2',
+    mail: 'M3 6h18v12H3V6z M3 7l9 7 9-7',
+    cal: 'M4 6h16v14H4V6z M4 10h16 M8 3v4 M16 3v4',
+    app: 'M7 2h10v20H7V2z M11 18h2',
+    chip: 'M7 7h10v10H7V7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4',
+    refresh: 'M4 12a8 8 0 0 1 14-5l2 2 M20 4v5h-5 M20 12a8 8 0 0 1-14 5l-2-2 M4 20v-5h5',
+    bolt: 'M13 2L5 13h6l-1 9 8-11h-6l1-9z',
+    code: 'M8 8l-4 4 4 4 M16 8l4 4-4 4 M13 6l-2 12',
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.500-6 8-6s8 2 8 6',
+    mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M6 11a6 6 0 0 0 12 0 M12 17v4',
+    arrow: 'M5 12h14 M13 6l6 6-6 6',
+  };
+  const ico = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[n] || ICO.spark}"/></svg>`;
+  const hydrate = (root) => root.querySelectorAll('[data-ico]').forEach((e) => { e.innerHTML = ico(e.dataset.ico); e.classList.add('ico'); });
+  hydrate(document);
+  const numbers = (t) => esc(t).replace(/(\d+(?:[.,]\d+)?(?:%|\+|×| ms\b| min\b| km\b| s\b))/g, '<b>$1</b>');
 
   /* ------------------------------------------------------------ projects */
   let projects = [], cur = 0, auto = null;
@@ -82,6 +110,7 @@
     tell();
   };
   shade.addEventListener('click', () => open.slice().forEach(closeWin));
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const r = b.getBoundingClientRect(); openWin(b.dataset.open, true, { x: r.left + r.width / 2, y: r.top }); });
   // the 3D scene asks for windows and projects through these
   addEventListener('deck:open', (e) => { if (e.detail.project != null) show(e.detail.project, true); openWin(e.detail.id, true, e.detail.origin); });
   document.querySelectorAll('.dock [data-win]').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { const r = b.getBoundingClientRect(); openWin(b.dataset.win, false, { x: r.left + r.width / 2, y: r.top }); }); });
@@ -119,14 +148,42 @@
       $('#win-projects').addEventListener('pointerdown', stopAuto, { once: true });
     }
 
-    const max = Math.max(1, ...tools.map((g) => g.items.length));
-    const sysHtml = tools.map((g) => `<li><div class="sys__t"><span>${esc(g.group)}</span><span>${pad(g.items.length)}</span></div><div class="sys__bar"><i style="width:${Math.round(g.items.length / max * 100)}%"></i></div><p class="sys__i">${g.items.map((t) => esc(t.name)).join(' · ')}</p></li>`).join('');
-    $('#win-about .win__b').insertAdjacentHTML('beforeend', `<h3 class="sub">Systems</h3><ul class="sys rows">${sysHtml}</ul>`);
-    $('#w-exp').innerHTML = exp.map((j) => `<article class="job"><h3>${esc(j.role)} · ${esc(j.company)}</h3><p>${esc(j.dates)} · ${esc(j.location)}</p><ul>${(j.wins || []).map((w) => `<li>${esc(w)}</li>`).join('')}</ul></article>`).join('')
-      + `<h3 class="sub">Flight log</h3><ul class="rows">${miles.slice().reverse().map((m) => `<li>${esc(m.year)} · ${esc(m.title)}<span>${esc(m.body)}</span></li>`).join('')}</ul>`;
-    const rows = (a) => `<ul class="rows">${(a || []).map((x) => `<li>${esc(x.title)}<span>${esc(x.meta)}</span></li>`).join('')}</ul>`;
-    $('#w-awd').innerHTML = `<h3 class="grp">Competitions</h3>${rows(awd.competitions)}<h3 class="grp">Papers &amp; talks</h3>${rows(awd.presentations)}`;
-    $('#w-wrt').innerHTML = `<ul class="rows">${posts.map((p) => `<li><a href="/blog/${encodeURIComponent(p.slug)}/">${esc(p.title)}</a><span>${esc(p.date)} · ${esc((p.tags || []).join(' · '))}</span><span>${esc(p.excerpt)}</span></li>`).join('')}</ul>`;
+    /* toolbox: every tool with its own mark, grouped by where it sits in a product */
+    const ROLE = { 'Languages': 'What I write in', 'Embedded & edge': 'Where it touches hardware', 'Apps & UI': 'What people see and use', 'Backend & data': 'What it runs on', 'Cloud & DevOps': 'How it ships and stays up' };
+    const GICO = { 'Languages': 'code', 'Embedded & edge': 'chip', 'Apps & UI': 'app', 'Backend & data': 'doc', 'Cloud & DevOps': 'globe' };
+    const total = tools.reduce((n, g) => n + g.items.length, 0);
+    const hex = (v) => (/^[0-9a-f]{6}$/i.test(v || '') ? `#${v}` : '#1f1611');
+    const slug = (v) => (/^[a-z0-9]+$/.test(v || '') ? v : '');
+    $('#w-tools').innerHTML = `<p class="lead">${total} tools I have shipped with, from the firmware up to the cloud.</p>`
+      + tools.map((g) => `<section class="tgroup"><header><i class="badge ico">${ico(GICO[g.group] || 'spark')}</i><div><h3>${esc(g.group)}</h3><p>${esc(ROLE[g.group] || '')}</p></div><span>${pad(g.items.length)}</span></header>
+        <ul class="tools">${g.items.map((t) => `<li>${slug(t.icon) ? `<i class="tool__i" style="--c:${hex(t.hex)};--m:url(/assets/icons/tools/${slug(t.icon)}.svg)"></i>` : `<i class="tool__i tool__i--txt">${esc(t.short || t.name.slice(0, 2))}</i>`}<span>${esc(t.name)}</span></li>`).join('')}</ul></section>`).join('');
+
+    /* experience: a timeline, numbers picked out */
+    $('#w-exp').innerHTML = `<ol class="tl">${exp.map((j) => {
+      const now = /present/i.test(j.dates), wins = j.wins || [];
+      return `<li class="${now ? 'is-now' : ''}"><div class="tl__when"><b>${esc(j.dates)}</b>${now ? '<em>Now</em>' : ''}</div>
+        <div class="tl__what"><h3>${esc(j.role)}</h3><p class="tl__co"><i class="ico">${ico('pin')}</i>${esc(j.company)} · ${esc(j.location)}</p>
+        <ul class="ticks">${wins.slice(0, 3).map((w) => `<li>${numbers(w)}</li>`).join('')}</ul>
+        ${wins.length > 3 ? `<details><summary>${wins.length - 3} more</summary><ul class="ticks">${wins.slice(3).map((w) => `<li>${numbers(w)}</li>`).join('')}</ul></details>` : ''}</div></li>`;
+    }).join('')}</ol>
+      <h3 class="sub">How I got here</h3><ol class="years">${miles.map((m) => `<li><b>${esc(m.year)}</b><em>${esc(m.tag)}</em><span>${esc(m.title)}</span></li>`).join('')}</ol>`;
+
+    /* awards: a count up top, then year by year */
+    const comp = awd.competitions || [], talks = awd.presentations || [];
+    const yearOf = (x) => (`${x.title} ${x.meta}`.match(/20\d\d/) || ['—'])[0];
+    const all = comp.map((x) => ({ ...x, kind: 'comp' })).concat(talks.map((x) => ({ ...x, kind: 'talk' })));
+    const years = [...new Set(all.map(yearOf))].sort().reverse();
+    const count = (re) => comp.filter((x) => re.test(x.title)).length;
+    const tile = (n, label, icon) => `<li><i class="ico">${ico(icon)}</i><b>${n}</b><span>${label}</span></li>`;
+    const award = (x) => { const [rank, ...rest] = x.title.split(' — '); const what = rest.join(' — ');
+      return `<li class="aw aw--${x.kind}"><i class="aw__m" aria-hidden="true">${esc(x.medal || '★')}</i><div><b>${esc(what ? rank : x.title)}</b>${what ? `<span>${esc(what)}</span>` : ''}<em><i class="ico">${ico(x.kind === 'talk' ? 'mic' : 'pin')}</i>${esc(x.meta)}</em></div></li>`; };
+    $('#w-awd').innerHTML = `<ul class="stats stats--ico stats--4">${tile(count(/^(1st|2nd|3rd) Place/), 'podium finishes', 'trophy')}${tile(count(/^Best /), 'special awards', 'rocket')}${tile(count(/Finalist|^Top /), 'finals reached', 'spark')}${tile(talks.length, 'papers & talks', 'mic')}</ul>
+      <ol class="tl tl--years">${years.map((y) => `<li><div class="tl__when"><b>${esc(y)}</b></div><ul class="aws">${all.filter((x) => yearOf(x) === y).map(award).join('')}</ul></li>`).join('')}</ol>`;
+
+    /* writing */
+    const fDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    $('#w-wrt').innerHTML = `<div class="posts">${posts.map((p) => `<a class="post" href="/blog/${encodeURIComponent(p.slug)}/"><p class="post__d">${esc(fDay.format(new Date(p.date)))}</p><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><ul class="chips">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><span class="post__go">Read <i class="ico">${ico('arrow')}</i></span></a>`).join('')}</div>
+      <p class="note"><i class="ico">${ico('doc')}</i><span>Field notes from building things that fly. More on the <a href="/me/#writing">long profile</a>.</span></p>`;
     dispatchEvent(new CustomEvent('deck:ready', { detail: { projects } }));
     window.DECK = { projects, get index() { return cur; } };
     hashWin();

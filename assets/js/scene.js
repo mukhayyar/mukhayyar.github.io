@@ -170,7 +170,8 @@ function start() {
     const m = new THREE.Matrix4(); let n = 0;
     for (let r = 0; r < 5; r++) for (let c = 0; c < 15; c++) { m.setPosition(-0.42 + c * 0.06, 0.036, -0.115 + r * 0.056); keys.setMatrixAt(n++, m); }
     keys.castShadow = true; g.add(keys);
-    g.position.set(0, 0, 0.42); g.rotation.x = 0.02; scene.add(g);
+    g.position.set(0, 0, 0.42); g.rotation.x = 0.02;
+    thing(g, { id: 'toolbox', label: 'Toolbox', anchor: new THREE.Vector3(0.3, 0.1, 0.05) });
     cable([[0.3, 0.02, 0.275], [0.34, 0.006, 0.18], [0.3, 0.006, -0.02], [0.16, 0.006, -0.3], [0.08, 0.012, -0.5]], 0.005);
   }
 
