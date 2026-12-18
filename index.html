@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js deck-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,7 @@
   <meta name="description" content="Freelance product engineer in Surabaya. I turn ideas into shipped software — web, mobile and AI. MVPs from $3,000, AI features from $1,500. Book a free 30-minute intro call.">
   <meta name="author" content="Muhammad Tsaqif Mukhayyar">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#F1F0EB">
+  <meta name="theme-color" content="#05080D">
   <link rel="canonical" href="https://mukhayyar.my.id/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
@@ -37,384 +37,161 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261218b">
-  <link rel="stylesheet" href="/assets/css/home.css">
-
-  <script>(function(d){d.classList.replace('no-js','js');try{if(localStorage.getItem('ht-mode')==='color')d.setAttribute('data-ht-mode','color');if(localStorage.getItem('ht-still')==='1')d.setAttribute('data-ht-still','')}catch(e){}setTimeout(function(){if(!d.classList.contains('booted'))d.classList.add('rv-off')},3000)})(document.documentElement);</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218c">
+  <script>document.documentElement.classList.replace('no-js','js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mukhayyar.my.id/#me","name":"Muhammad Tsaqif Mukhayyar","alternateName":"Tsaqif Mukhayyar","url":"https://mukhayyar.my.id/","jobTitle":"Product Engineer","email":"mailto:m3g3nz2@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Surabaya","addressCountry":"ID"},"sameAs":["https://linkedin.com/in/tsaqifmukhayyar","https://github.com/mukhayyar","https://cal.com/tsaqif-mukhayyar"],"knowsAbout":["Web development","Mobile apps","AI features","Computer vision","Embedded firmware","Cloud infrastructure"],"makesOffer":[{"@type":"Offer","name":"Consult call","price":"100","priceCurrency":"USD"},{"@type":"Offer","name":"AI feature","priceSpecification":{"@type":"PriceSpecification","minPrice":"1500","priceCurrency":"USD"}},{"@type":"Offer","name":"MVP build","priceSpecification":{"@type":"PriceSpecification","minPrice":"3000","priceCurrency":"USD"}},{"@type":"Offer","name":"Part-time engineer","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"1500","priceCurrency":"USD","unitText":"month"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kind of projects are a good fit?","acceptedAnswer":{"@type":"Answer","text":"New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware, even better."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Book a free 30-minute intro call. If it is a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it."}},{"@type":"Question","name":"Who owns the code?","acceptedAnswer":{"@type":"Answer","text":"You do. The code lives in your repository from day one, and everything built for you is yours once it is paid for."}}]}]}</script>
 </head>
-<body class="h">
-  <a class="skip" href="#main">Skip to content</a>
-
-  <!-- ============ NAV ============ -->
-  <header class="nav h-nav" id="nav">
-    <div class="wrap nav__bar">
-      <a class="brand" href="/" aria-label="Tsaqif Mukhayyar — home">
-        <svg class="brand__mark" viewBox="0 0 22 22" aria-hidden="true"><circle cx="2.20" cy="2.20" r="1.95"/><circle cx="6.60" cy="2.20" r="1.95"/><circle class="a" cx="11.00" cy="2.20" r="1.95"/><circle cx="15.40" cy="2.20" r="1.95"/><circle cx="19.80" cy="2.20" r="1.95"/><circle cx="2.20" cy="6.60" r="1.68"/><circle class="s" cx="6.60" cy="6.60" r="0.97"/><circle cx="11.00" cy="6.60" r="1.95"/><circle class="s" cx="15.40" cy="6.60" r="0.97"/><circle cx="19.80" cy="6.60" r="1.68"/><circle cx="2.20" cy="11.00" r="1.68"/><circle cx="11.00" cy="11.00" r="1.95"/><circle cx="19.80" cy="11.00" r="1.68"/><circle cx="2.20" cy="15.40" r="1.68"/><circle cx="11.00" cy="15.40" r="1.95"/><circle cx="19.80" cy="15.40" r="1.68"/><circle cx="2.20" cy="19.80" r="1.68"/><circle cx="11.00" cy="19.80" r="1.95"/><circle cx="19.80" cy="19.80" r="1.68"/></svg>
-        <span>Tsaqif Mukhayyar</span>
-      </a>
-      <nav class="nav__links" aria-label="Sections">
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#shipped">Work</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <div class="nav__meta">
-        <div class="mode" role="group" aria-label="Graphics color">
-          <button class="mode__btn" type="button" data-mode="mono" aria-pressed="true" aria-label="Mono graphics" title="Mono graphics"><i class="mode__ico mode__ico--mono" aria-hidden="true"></i>Mono</button>
-          <button class="mode__btn" type="button" data-mode="color" aria-pressed="false" aria-label="Color graphics" title="Color graphics"><i class="mode__ico mode__ico--color" aria-hidden="true"></i>Color</button>
-        </div>
-        <a class="h-nav__about" href="/me/">About me</a>
-        <a class="btn h-nav__cta" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener" data-cal><span class="dot dot--live"></span>Book a call</a>
-      </div>
-    </div>
+<body>
+<div class="deck" id="deck">
+  <header class="top">
+    <a class="top__brand" href="/" aria-label="Tsaqif Mukhayyar, home"><i class="top__mark" aria-hidden="true"></i><span>TSAQIF MUKHAYYAR</span></a>
+    <p class="top__title" aria-hidden="true">MISSION CONTROL <b>//</b> PORTFOLIO</p>
+    <dl class="top__clocks">
+      <div><dt>UTC</dt><dd id="clk-utc">--:--:--</dd></div>
+      <div><dt>WIB</dt><dd id="clk-wib">--:--:--</dd></div>
+      <div class="top__date"><dt>DATE</dt><dd id="clk-date">--</dd></div>
+    </dl>
+    <a class="top__status" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener"><i class="led" aria-hidden="true"></i>OPEN FOR WORK</a>
   </header>
 
-  <main id="main">
+  <main class="grid" id="main">
+    <aside class="col col--l" aria-label="Operator">
+      <section class="pn" aria-labelledby="pn-op"><header class="pn__h"><h2 id="pn-op">Operator</h2><span>ID 01</span></header>
+        <div class="pn__b op">
+          <h1 class="op__name">Tsaqif Mukhayyar</h1>
+          <p class="op__role">Product engineer — web, mobile and AI, down to the firmware.</p>
+          <dl class="kv">
+            <div><dt>Base</dt><dd>Surabaya, ID · UTC+7</dd></div>
+            <div><dt>Pos</dt><dd>7.2575° S 112.7521° E</dd></div>
+            <div><dt>Edu</dt><dd>B.ASc Informatics, PENS</dd></div>
+            <div><dt>Mode</dt><dd class="ok">Freelance &amp; contract</dd></div>
+          </dl>
+          <div class="op__cta"><a class="btn btn--hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Book a call</a><a class="btn" href="mailto:m3g3nz2@gmail.com">Email</a></div>
+        </div>
+      </section>
+      <section class="pn" aria-labelledby="pn-rec"><header class="pn__h"><h2 id="pn-rec">Flight record</h2><span>6 CH</span></header>
+        <ul class="pn__b stats">
+          <li><b>3RD ×2</b><span>AAS CanSat, USA ’23 ’26</span></li>
+          <li><b>BEST ROCKET</b><span>TEKNOFEST ’26</span></li>
+          <li><b>−90%</b><span>page load, legacy rebuild</span></li>
+          <li><b>45 → 5 MIN</b><span>OTA rollout per device</span></li>
+          <li><b>4.2 KM</b><span>radio link, $15 antenna</span></li>
+          <li><b>IEEE ’26</b><span>edge vision paper</span></li>
+        </ul>
+      </section>
+      <section class="pn pn--grow" aria-labelledby="pn-sys"><header class="pn__h"><h2 id="pn-sys">Systems</h2><span id="sys-n">--</span></header>
+        <ul class="pn__b sys" id="sys"></ul>
+      </section>
+    </aside>
 
-    <!-- ============ HERO ============ -->
-    <section class="h-hero" id="top" aria-labelledby="hero-title">
-      <div class="h-hero__grid" aria-hidden="true"></div>
-      <div class="wrap h-hero__inner">
-        <div class="h-hero__body">
-          <p class="h-hero__eyebrow mono rv"><span class="dot dot--live"></span>Product engineer · open for freelance &amp; contract</p>
-          <h1 class="h-hero__title" id="hero-title">
-            <span class="line"><span>I turn ideas into</span></span>
-            <span class="line"><span>shipped software</span></span>
-            <span class="line"><span><em class="serif">— web, mobile and AI.</em></span></span>
-          </h1>
-          <p class="h-hero__lede rv">I’m <strong>Tsaqif Mukhayyar</strong>, a product engineer in Surabaya. I help founders and teams go from an idea to a product people use — scoped, built and shipped by one engineer, down to the firmware when it touches hardware.</p>
-          <div class="h-hero__actions rv">
-            <a class="btn btn--lg" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener" data-cal><span class="dot dot--live"></span>Book a free intro call</a>
-            <a class="btn btn--ghost btn--lg" href="mailto:m3g3nz2@gmail.com">Email me</a>
+    <section class="pn main" aria-labelledby="pn-main"><header class="pn__h"><h2 id="pn-main">Primary display · payloads</h2><span id="pl-count">-- / --</span></header>
+      <div class="pn__b main__b">
+        <div class="pl">
+          <div class="pl__head">
+            <p class="pl__kind" id="pl-kind">Loading</p>
+            <h3 class="pl__name" id="pl-name">—</h3>
           </div>
-          <p class="h-hero__more rv"><a class="ul" href="/me/">Or read the long version — about me →</a></p>
+          <div class="pl__nav"><button type="button" class="ic" id="pl-prev" aria-label="Previous project">◀</button><button type="button" class="ic" id="pl-next" aria-label="Next project">▶</button></div>
         </div>
-
-        <figure class="h-show rv" aria-label="Recently shipped">
-          <div class="h-show__head mono"><span>Shipped</span><span class="h-show__count"><b id="show-i">01</b> / <span id="show-n">05</span></span></div>
-          <div class="h-show__stage"><canvas id="show-canvas" aria-hidden="true"></canvas></div>
-          <figcaption class="h-show__cap">
-            <span class="h-show__tag mono" id="show-tag">AI analytics</span>
-            <span class="h-show__text" id="show-text">Ask in plain language, get SQL and live charts — for Petruck.id.</span>
-          </figcaption>
-          <div class="h-show__nav">
-            <div class="h-show__dots" id="show-dots" role="tablist" aria-label="Shipped work"></div>
-            <div class="h-show__arrows">
-              <button type="button" class="h-show__arrow" id="show-prev" aria-label="Previous"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></button>
-              <button type="button" class="h-show__arrow" id="show-next" aria-label="Next"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></button>
-            </div>
+        <div class="stage">
+          <a class="shot" id="pl-shot" target="_blank" rel="noopener"><i class="shot__c shot__c--a"></i><i class="shot__c shot__c--b"></i><span class="shot__bar"><i></i><b id="pl-host">—</b></span><span class="shot__view" id="pl-view"></span></a>
+          <div class="info">
+            <p class="info__desc" id="pl-desc"></p>
+            <ul class="chips" id="pl-tech"></ul>
+            <div class="info__cta" id="pl-cta"></div>
           </div>
-        </figure>
-      </div>
-
-      <dl class="wrap h-proof">
-        <div class="h-proof__item rv"><dt class="sr-only">CanSat Competition</dt><dd class="h-proof__num">3<sup>rd</sup> ×2</dd><dd class="h-proof__label mono">AAS CanSat Competition USA, ’23 &amp; ’26</dd></div>
-        <div class="h-proof__item rv"><dt class="sr-only">Legacy rebuild</dt><dd class="h-proof__num">−90%</dd><dd class="h-proof__label mono">Page load (LCP) after a legacy rebuild</dd></div>
-        <div class="h-proof__item rv"><dt class="sr-only">Device fleet</dt><dd class="h-proof__num">45 → 5 min</dd><dd class="h-proof__label mono">OTA rollout per edge device</dd></div>
-        <div class="h-proof__item rv"><dt class="sr-only">Research</dt><dd class="h-proof__num">IEEE ’26</dd><dd class="h-proof__label mono">Paper on edge computer vision</dd></div>
-      </dl>
-    </section>
-
-    <!-- ============ 01 SERVICES ============ -->
-    <section class="h-section wrap" id="services" aria-labelledby="services-title">
-      <div class="section-head mono"><span class="section-head__idx">(01)</span><span class="section-head__label">What I do</span><span class="section-head__note">Remote · UTC+7</span></div>
-      <h2 class="h-title rv" id="services-title">What I can <em class="serif">build for you.</em></h2>
-      <div class="h-services">
-        <article class="h-svc rv">
-          <svg class="pict" data-map="#######|#a+####|#.....#|#.##..#|#.....#|#.###.#|#######" aria-hidden="true"></svg>
-          <p class="h-svc__idx mono">01</p>
-          <h3 class="h-svc__title">Web &amp; mobile apps</h3>
-          <p class="h-svc__lede">MVPs and production apps, from the first screen to deploy.</p>
-          <ul class="h-svc__list">
-            <li>Product scoping &amp; user flows</li>
-            <li>Web and mobile front ends</li>
-            <li>APIs, databases, auth, payments</li>
-            <li>CI/CD, hosting, monitoring</li>
-          </ul>
-          <p class="h-svc__stack mono">React · Next.js · Flutter · FastAPI · Hono · PostgreSQL</p>
-        </article>
-        <article class="h-svc rv">
-          <svg class="pict" data-map="...#...|...#...|..###..|###a###|..###..|...#...|...#..." aria-hidden="true"></svg>
-          <p class="h-svc__idx mono">02</p>
-          <h3 class="h-svc__title">AI features</h3>
-          <p class="h-svc__lede">AI that does real work inside your product — measured, not just demoed.</p>
-          <ul class="h-svc__list">
-            <li>Chat and search over your data</li>
-            <li>Plain-language analytics (NL → SQL → charts)</li>
-            <li>Document and data extraction</li>
-            <li>Computer vision on the device</li>
-          </ul>
-          <p class="h-svc__stack mono">LLMs · tool calling · RAG · CLIP · Python</p>
-        </article>
-        <article class="h-svc rv">
-          <svg class="pict" data-map="...a...|..#+#..|.#.+.#.|...+...|#######|.......|#######" aria-hidden="true"></svg>
-          <p class="h-svc__idx mono">03</p>
-          <h3 class="h-svc__title">Modernize &amp; scale</h3>
-          <p class="h-svc__lede">Legacy apps rebuilt on a modern stack — faster, and easier to change.</p>
-          <ul class="h-svc__list">
-            <li>Step-by-step rewrites, no big bang</li>
-            <li>Performance work (LCP −90% on a defense app)</li>
-            <li>Docker, CI/CD and OTA for device fleets</li>
-            <li>Reliability and cloud costs</li>
-          </ul>
-          <p class="h-svc__stack mono">Docker · GitHub Actions · Cloudflare · GCP · AWS</p>
-        </article>
-      </div>
-      <aside class="h-bonus rv">
-        <svg class="pict pict--sm" data-map=".#.#.#.|#######|.#...#.|##.a.##|.#...#.|#######|.#.#.#." aria-hidden="true"></svg>
-        <p><strong>Bonus: it touches hardware?</strong> I write that part too — firmware for ESP32, Teensy and Raspberry Pi, sensors, radios and ground stations. Flight-tested on CanSats and rockets.</p>
-      </aside>
-    </section>
-
-    <!-- ============ 02 PROCESS ============ -->
-    <section class="h-section wrap" id="process" aria-labelledby="process-title">
-      <div class="section-head mono"><span class="section-head__idx">(02)</span><span class="section-head__label">How I work</span><span class="section-head__note">Four steps</span></div>
-      <h2 class="h-title rv" id="process-title">From first call <em class="serif">to launch.</em></h2>
-      <ol class="h-steps">
-        <li class="h-step rv"><span class="h-step__no mono">01</span><span class="h-step__track" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><h3>Intro call</h3><p>Free, 30 minutes. We talk about the problem and the people it’s for, not the stack. You leave with a clear next step — even if it isn’t me.</p></li>
-        <li class="h-step rv"><span class="h-step__no mono">02</span><span class="h-step__track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><h3>Plan</h3><p>A short written plan: what we build first, the milestones and a price. You know what you’re getting before any code.</p></li>
-        <li class="h-step rv"><span class="h-step__no mono">03</span><span class="h-step__track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><h3>Build</h3><p>Weekly demos you can click, code in your repository from day one, and written updates so nothing waits on a meeting.</p></li>
-        <li class="h-step rv"><span class="h-step__no mono">04</span><span class="h-step__track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on a"></i></span><h3>Launch</h3><p>Deployed to production with docs and a handover call. I stay reachable for fixes and the next version.</p></li>
-      </ol>
-    </section>
-
-    <!-- ============ 03 SHIPPED ============ -->
-    <section class="h-section wrap" id="shipped" aria-labelledby="shipped-title">
-      <div class="section-head mono"><span class="section-head__idx">(03)</span><span class="section-head__label">Selected work</span><span class="section-head__note">Industry · research · my own products</span></div>
-      <h2 class="h-title rv" id="shipped-title">Proof, <em class="serif">not promises.</em></h2>
-
-      <article class="feature h-feature rv" aria-labelledby="feature-title">
-        <div class="feature__media night"><canvas id="pcb-canvas" aria-hidden="true"></canvas>
-          <span class="feature__hint mono">Hover a part · click to run checks · drag to tilt</span></div>
-        <div class="feature__body">
-          <p class="feature__eyebrow mono"><span class="dot dot--live"></span>My product · now building</p>
-          <h3 class="feature__title" id="feature-title">rekafab</h3>
-          <p class="feature__tag">Describe it. Get a board you can order.</p>
-          <p class="feature__desc">A PCB design studio in the browser: describe a board and get the schematic, the layout and the checks a fab runs — then Gerbers, a BOM, firmware and an enclosure. Designed, built and shipped end to end.</p>
-          <a class="btn feature__cta" href="https://rekafab.mukhayyar.my.id" target="_blank" rel="noopener">Open rekafab <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></a>
         </div>
-      </article>
-
-      <h3 class="lives-head mono rv">Live now · open them</h3>
-      <ol class="lives">
-        <li class="live rv"><a class="live__link" href="https://pestapix.com" target="_blank" rel="noopener">
-          <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">pestapix.com</b></span>
-            <img src="/assets/shots/pestapix.jpg" alt="Screenshot of PestaPix" width="1280" height="800" loading="lazy" decoding="async"></span>
-          <span class="live__kind mono">My product · live</span>
-          <span class="live__name">PestaPix <span class="live__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
-          <span class="live__desc">A disposable camera, RSVP and photobooth for events. Guests scan a QR code and their phone becomes a film camera with a limited roll; the host gets the album, the guest list and digital invitations in one place.</span>
-          <span class="live__tech mono">TanStack Start · Cloudflare Workers · Go · SQLite · R2</span>
-        </a></li>
-        <li class="live rv"><a class="live__link" href="https://agl.mukhayyar.my.id" target="_blank" rel="noopener">
-          <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">agl.mukhayyar.my.id</b></span>
-            <img src="/assets/shots/undash.jpg" alt="Screenshot of undash" width="1280" height="800" loading="lazy" decoding="async"></span>
-          <span class="live__kind mono">Open source · live</span>
-          <span class="live__name">undash <span class="live__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
-          <span class="live__desc">Automotive Grade Linux booting in a browser tab: the real in-car OS images on a Linux kernel compiled to WebAssembly, with a driving simulator that feeds the dashboard through KUKSA and the CAN bus.</span>
-          <span class="live__tech mono">WebAssembly · Linux · JavaScript · Go · KUKSA · CAN · MapLibre</span>
-        </a></li>
-        <li class="live rv"><a class="live__link" href="https://umroharaya.com" target="_blank" rel="noopener">
-          <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">umroharaya.com</b></span>
-            <img src="/assets/shots/araya.jpg" alt="Screenshot of A-Raya Tour &amp; Travel" width="1280" height="800" loading="lazy" decoding="async"></span>
-          <span class="live__kind mono">Client · live</span>
-          <span class="live__name">A-Raya Tour &amp; Travel <span class="live__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
-          <span class="live__desc">The website of an umrah and hajj travel agency, and the tools its office runs on: an invoice tracker and a cashier point of sale.</span>
-          <span class="live__tech mono">React · TanStack · Hono · PostgreSQL · Docker</span>
-        </a></li>
-        <li class="live rv"><a class="live__link" href="https://pkm.mukhayyar.my.id" target="_blank" rel="noopener">
-          <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">pkm.mukhayyar.my.id</b></span>
-            <img src="/assets/shots/pkm.jpg" alt="Screenshot of PKM Explorer" width="1280" height="800" loading="lazy" decoding="async"></span>
-          <span class="live__kind mono">My product · live</span>
-          <span class="live__name">PKM Explorer <span class="live__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
-          <span class="live__desc">A searchable database of 30,000+ funded PKM proposal titles from 10 years: smart search, campus and lecturer rankings, a map of 900+ campuses, trend analysis and title tips. The whole database runs in the browser.</span>
-          <span class="live__tech mono">React · SQLite (WASM) · Leaflet · Vite · Cloudflare</span>
-        </a></li>
-        <li class="live rv"><a class="live__link" href="https://vnansial.mukhayyar.my.id" target="_blank" rel="noopener">
-          <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">vnansial.mukhayyar.my.id</b></span>
-            <img src="/assets/shots/vnansial.jpg" alt="Screenshot of Vnansial" width="1280" height="800" loading="lazy" decoding="async"></span>
-          <span class="live__kind mono">My product · live</span>
-          <span class="live__name">Vnansial <span class="live__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
-          <span class="live__desc">Free financial-health tools for Indonesians: a 0–100 health score, a check of whether an investment is licensed, honest loan-interest calculators, a portfolio view and an AI assistant that answers without jargon.</span>
-          <span class="live__tech mono">React · Vite · AI assistant with tool calling · market data</span>
-        </a></li>
-        <li class="live rv"><a class="live__link" href="https://museum.mukhayyar.my.id" target="_blank" rel="noopener">
-          <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">museum.mukhayyar.my.id</b></span>
-            <img src="/assets/shots/museum.jpg" alt="Screenshot of Taiwan Museums in 3D" width="1280" height="800" loading="lazy" decoding="async"></span>
-          <span class="live__kind mono">Interactive · live</span>
-          <span class="live__name">Taiwan Museums in 3D <span class="live__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg></span></span>
-          <span class="live__desc">An interactive 3D cultural experience: three of Taiwan's museums and 18 artefacts to explore in the browser, in several languages.</span>
-          <span class="live__tech mono">Vite · 3D on the web · i18n</span>
-        </a></li>
-      </ol>
-
-      <ol class="h-cases">
-        <li class="h-case rv"><a class="h-case__who mono ul" href="https://pkm.mukhayyar.my.id" target="_blank" rel="noopener">PKM Explorer ↗</a><h3 class="h-case__what">Data product for students</h3><p class="h-case__out">30,000+ funded PKM titles from 10 years — search, rankings and a map of 900+ campuses, all running in the browser.</p><span class="h-case__stack mono">React · SQLite WASM · Leaflet</span></li>
-        <li class="h-case rv"><span class="h-case__who mono">OptiControl</span><h3 class="h-case__what">Industrial inspection software</h3><p class="h-case__out">9+ ultrasonic inspection modes, a network call every 3&nbsp;ms, offline licensing.</p><span class="h-case__stack mono">Python · PySide6 · PyQtGraph</span></li>
-        <li class="h-case rv"><span class="h-case__who mono">Petruck.id</span><h3 class="h-case__what">AI analytics</h3><p class="h-case__out">Ask in plain language, get SQL and live charts — no report templates.</p><span class="h-case__stack mono">LLMs · dynamic SQL · Plotly</span></li>
-        <li class="h-case rv"><span class="h-case__who mono">Infoglobal</span><h3 class="h-case__what">Defense legacy modernization</h3><p class="h-case__out">Page load (LCP) cut by 90%; API latency −20% on an async FastAPI backend.</p><span class="h-case__stack mono">FastAPI · React · Zustand</span></li>
-        <li class="h-case rv"><span class="h-case__who mono">Research · IEEE GCCE ’26</span><h3 class="h-case__what">Edge computer vision</h3><p class="h-case__out">Scene-aware detection on a Raspberry Pi 5; context switch 15&nbsp;s → 300&nbsp;ms, no cloud.</p><span class="h-case__stack mono">Python · CLIP · Docker · ARM64</span></li>
-        <li class="h-case rv"><span class="h-case__who mono">EEPISAT</span><h3 class="h-case__what">Flight firmware &amp; ground station</h3><p class="h-case__out">3rd at the AAS CanSat Competition (USA) in ’23 and ’26; a 4&nbsp;km radio link on a $15 antenna.</p><span class="h-case__stack mono">C++ · Teensy · XBee · Flutter</span></li>
-      </ol>
-      <p class="h-more rv"><a class="ul" href="/me/#projects">Every project, the flight log and the full story — about me →</a></p>
+        <ul class="bay" id="bay" aria-label="All projects"></ul>
+      </div>
     </section>
 
-    <!-- ============ 04 PRICING ============ -->
-    <section class="h-section wrap" id="pricing" aria-labelledby="pricing-title">
-      <div class="section-head mono"><span class="section-head__idx">(04)</span><span class="section-head__label">Pricing</span><span class="section-head__note">USD · starting prices</span></div>
-      <h2 class="h-title rv" id="pricing-title">Clear starting <em class="serif">prices.</em></h2>
-      <div class="h-prices">
-        <article class="h-price rv">
-          <h3 class="h-price__name">Consult call</h3>
-          <p class="h-price__amt"><span class="h-price__num">$100</span><span class="h-price__unit mono">/ session</span></p>
-          <p class="h-price__desc">An hour on your stack, architecture, a vendor quote or a build-vs-buy decision.</p>
-          <ul class="h-price__list"><li>60-minute video call</li><li>Written notes and a recommendation</li><li>Follow-up questions by email</li></ul>
-          <a class="btn btn--ghost h-price__cta" href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">Book a session</a>
-        </article>
-        <article class="h-price rv">
-          <h3 class="h-price__name">AI feature</h3>
-          <p class="h-price__amt"><span class="h-price__from mono">from</span><span class="h-price__num">$1,500</span></p>
-          <p class="h-price__desc">One AI capability in a product you already run — chat over your data, NL → SQL analytics, extraction or on-device vision.</p>
-          <ul class="h-price__list"><li>A working prototype first</li><li>An evaluation set, so quality is measured</li><li>Deployed into your stack</li></ul>
-          <a class="btn btn--ghost h-price__cta" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener" data-cal>Discuss your feature</a>
-        </article>
-        <article class="h-price h-price--hi rv">
-          <p class="h-price__flag mono"><span class="dot dot--accent"></span>Founders start here</p>
-          <h3 class="h-price__name">MVP build</h3>
-          <p class="h-price__amt"><span class="h-price__from mono">from</span><span class="h-price__num">$3,000</span></p>
-          <p class="h-price__desc">From idea to a launched v1 in 4–8 weeks: web or mobile app, API, database, auth and admin.</p>
-          <ul class="h-price__list"><li>Scope and a clickable flow before code</li><li>Weekly demos you can try</li><li>Deployed, documented, handed over</li></ul>
-          <a class="btn h-price__cta" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener" data-cal><span class="dot dot--live"></span>Plan your MVP</a>
-        </article>
-        <article class="h-price rv">
-          <h3 class="h-price__name">Part-time engineer</h3>
-          <p class="h-price__amt"><span class="h-price__from mono">from</span><span class="h-price__num">$1,500</span><span class="h-price__unit mono">/ month</span></p>
-          <p class="h-price__desc">Me on your team, part-time: features, fixes, code review and infrastructure.</p>
-          <ul class="h-price__list"><li>A set number of hours each month</li><li>In your repo, chat and stand-ups</li><li>Month to month</li></ul>
-          <a class="btn btn--ghost h-price__cta" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener" data-cal>Book an intro call</a>
-        </article>
-      </div>
-      <div class="h-custom rv">
-        <p><strong>Something else?</strong> Fixed-scope projects, team augmentation, hardware + software builds — let’s talk.</p>
-        <div class="h-custom__cta">
-          <a class="btn" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener" data-cal>Book a call</a>
-          <a class="btn btn--ghost" href="mailto:m3g3nz2@gmail.com">Email me</a>
+    <aside class="col col--r" aria-label="Station">
+      <section class="pn" aria-labelledby="pn-gt"><header class="pn__h"><h2 id="pn-gt">Ground station</h2><span>SUB</span></header>
+        <div class="pn__b gt"><canvas id="globe" width="320" height="200" aria-hidden="true"></canvas>
+          <dl class="kv kv--row"><div><dt>Session</dt><dd id="clk-up">T+00:00:00</dd></div><div><dt>Link</dt><dd class="ok">Nominal</dd></div></dl>
         </div>
-      </div>
-      <p class="h-note mono rv">Prices in USD, excluding third-party costs (hosting, APIs, hardware). Every project starts with a free 30-minute intro call.</p>
-    </section>
-
-    <!-- ============ 05 FAQ ============ -->
-    <section class="h-section wrap" id="faq" aria-labelledby="faq-title">
-      <div class="section-head mono"><span class="section-head__idx">(05)</span><span class="section-head__label">FAQ</span><span class="section-head__note">Still unsure? Ask me</span></div>
-      <h2 class="h-title rv" id="faq-title">Questions people <em class="serif">usually ask.</em></h2>
-      <div class="h-faq">
-        <details class="h-q rv"><summary><span>What kind of projects are a good fit?</span><i aria-hidden="true"></i></summary><p>New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware — sensors, devices, radios — even better.</p></details>
-        <details class="h-q rv"><summary><span>How do we start?</span><i aria-hidden="true"></i></summary><p>Book a free 30-minute intro call. If it’s a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it.</p></details>
-        <details class="h-q rv"><summary><span>How does pricing work?</span><i aria-hidden="true"></i></summary><p>The prices above are starting points. Fixed-scope work gets a fixed quote after the intro call; ongoing work is billed monthly. Prices are in USD and exclude third-party costs such as hosting and APIs.</p></details>
-        <details class="h-q rv"><summary><span>You’re in Indonesia — how does remote work go?</span><i aria-hidden="true"></i></summary><p>I work from Surabaya (UTC+7) with clients anywhere. My day overlaps with Asia and Australia, and with Europe in the afternoon. Updates are written, so nothing waits on a meeting.</p></details>
-        <details class="h-q rv"><summary><span>Who owns the code?</span><i aria-hidden="true"></i></summary><p>You do. The code lives in your repository from day one, and everything built for you is yours once it’s paid for. Happy to sign an NDA before we talk details.</p></details>
-        <details class="h-q rv"><summary><span>Can you also do the hardware side?</span><i aria-hidden="true"></i></summary><p>Yes. I’ve written flight firmware for CanSats and rockets, built ground stations and a 4 km radio link, and run computer vision on a Raspberry Pi. I also build <a class="ul" href="https://rekafab.mukhayyar.my.id" target="_blank" rel="noopener">rekafab</a>, a PCB design studio in the browser.</p></details>
-      </div>
-    </section>
-
-    <!-- ============ THE LONG VERSION ============ -->
-    <section class="wrap h-long" aria-labelledby="long-title">
-      <a class="h-long__card rv" href="/me/">
-        <div class="h-long__body">
-          <p class="mono h-long__eyebrow">The long version</p>
-          <h2 class="h-long__title" id="long-title">Want to know me <em class="serif">first?</em></h2>
-          <p class="h-long__desc">The flight log from 2019 to now, every role, an interactive antenna figure, projects, awards and writing — all on one page.</p>
-          <span class="btn h-long__btn">Read about me <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
-        </div>
-        <div class="h-long__art" aria-hidden="true"><canvas id="long-canvas"></canvas></div>
-      </a>
-    </section>
+      </section>
+      <section class="pn pn--grow" aria-labelledby="pn-log"><header class="pn__h"><h2 id="pn-log">Mission log</h2><span>2019 →</span></header>
+        <ol class="pn__b log" id="log"></ol>
+      </section>
+      <section class="pn" aria-labelledby="pn-com"><header class="pn__h"><h2 id="pn-com">Comms</h2><span>4 CH</span></header>
+        <ul class="pn__b com">
+          <li><a href="https://github.com/mukhayyar" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:m3g3nz2@gmail.com">Email</a></li>
+          <li><a href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">Calendar</a></li>
+        </ul>
+      </section>
+    </aside>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer night" id="contact">
-    <div class="wrap footer__cta">
-      <div class="footer__eyebrow mono"><span>(06) Contact</span><span>Replies within a day</span></div>
-      <h2 class="footer__title"><span class="br">Have an idea?</span> <em class="serif br">Let’s ship it.</em></h2>
-      <div class="footer__mailrow">
-        <a class="btn btn--light btn--lg" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener" data-cal><span class="dot dot--live"></span>Book a free intro call</a>
-        <a class="footer__mail" href="mailto:m3g3nz2@gmail.com">m3g3nz2@gmail.com</a>
-        <button class="copy" type="button" data-copy="m3g3nz2@gmail.com">Copy email</button>
-        <span class="sr-only" id="copy-status" aria-live="polite"></span>
-      </div>
-    </div>
+  <nav class="dock" aria-label="Sections">
+    <button type="button" data-win="about">About</button>
+    <button type="button" data-win="services">Services</button>
+    <button type="button" data-win="pricing">Pricing</button>
+    <button type="button" data-win="experience">Experience</button>
+    <button type="button" data-win="awards">Awards</button>
+    <button type="button" data-win="writing">Writing</button>
+    <button type="button" data-win="faq">FAQ</button>
+    <button type="button" data-win="contact">Contact</button>
+    <span class="dock__sp"></span>
+    <a href="/me/">Full profile</a>
+    <a href="/classic/">Classic site</a>
+  </nav>
+</div>
 
-    <div class="wrap grid footer__cols">
-      <div class="fcol fcol--brand">
-        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 22 22" aria-hidden="true"><circle cx="2.20" cy="2.20" r="1.95"/><circle cx="6.60" cy="2.20" r="1.95"/><circle class="a" cx="11.00" cy="2.20" r="1.95"/><circle cx="15.40" cy="2.20" r="1.95"/><circle cx="19.80" cy="2.20" r="1.95"/><circle cx="2.20" cy="6.60" r="1.68"/><circle class="s" cx="6.60" cy="6.60" r="0.97"/><circle cx="11.00" cy="6.60" r="1.95"/><circle class="s" cx="15.40" cy="6.60" r="0.97"/><circle cx="19.80" cy="6.60" r="1.68"/><circle cx="2.20" cy="11.00" r="1.68"/><circle cx="11.00" cy="11.00" r="1.95"/><circle cx="19.80" cy="11.00" r="1.68"/><circle cx="2.20" cy="15.40" r="1.68"/><circle cx="11.00" cy="15.40" r="1.95"/><circle cx="19.80" cy="15.40" r="1.68"/><circle cx="2.20" cy="19.80" r="1.68"/><circle cx="11.00" cy="19.80" r="1.95"/><circle cx="19.80" cy="19.80" r="1.68"/></svg><span>Tsaqif Mukhayyar</span></a>
-        <p>Product engineer in Surabaya. Ideas into shipped software — web, mobile and AI.</p>
-        <div class="socials">
-          <a href="https://github.com/mukhayyar" aria-label="GitHub" rel="me noopener" target="_blank"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></svg></a>
-          <a href="https://linkedin.com/in/tsaqifmukhayyar" aria-label="LinkedIn" rel="me noopener" target="_blank"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.6 5.6H.9V15h2.7V5.6ZM2.25 1A1.56 1.56 0 1 0 2.27 4.1 1.56 1.56 0 0 0 2.25 1ZM15.1 9.7c0-2.53-.55-4.3-3.47-4.3-1.4 0-2.35.77-2.73 1.5h-.04V5.6H6.27V15h2.7v-4.65c0-1.23.23-2.42 1.75-2.42 1.5 0 1.52 1.4 1.52 2.5V15h2.7l.01-5.3Z"/></svg></a>
-          <a href="mailto:m3g3nz2@gmail.com" aria-label="Email"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="m2 4 6 5 6-5"/></svg></a>
-        </div>
-      </div>
-      <nav class="fcol fcol--index" aria-labelledby="f-index">
-        <h3 id="f-index">This page</h3>
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#shipped">Work</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </nav>
-      <nav class="fcol fcol--else" aria-labelledby="f-else">
-        <h3 id="f-else">More</h3>
-        <ul>
-          <li><a href="/me/">About me</a></li>
-          <li><a href="/me/#writing">Writing</a></li>
-          <li><a href="https://rekafab.mukhayyar.my.id" target="_blank" rel="noopener">rekafab<span class="arr">↗</span></a></li>
-          <li><a href="https://pkm.mukhayyar.my.id" target="_blank" rel="noopener">PKM Explorer<span class="arr">↗</span></a></li>
-          <li><a href="https://github.com/mukhayyar" target="_blank" rel="noopener">GitHub<span class="arr">↗</span></a></li>
-          <li><a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener">LinkedIn<span class="arr">↗</span></a></li>
-        </ul>
-      </nav>
-      <div class="fcol fcol--now">
-        <h3>Now</h3>
-        <p><strong>Taking on</strong> freelance &amp; contract work</p>
-        <p>Remote from Surabaya · UTC+7</p>
-        <p style="margin-top:14px"><a href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener"><span class="dot dot--live"></span>&nbsp; cal.com/tsaqif-mukhayyar<span class="arr">↗</span></a></p>
-      </div>
-    </div>
+<div class="wins" id="wins">
+  <section class="win" id="win-about" hidden aria-label="About"><header class="win__h"><h2>About</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+    <p class="lead">I’m Tsaqif Mukhayyar, a product engineer in Surabaya. I help founders and teams go from an idea to a product people use — scoped, built and shipped by one engineer, down to the firmware when it touches hardware.</p>
+    <p>Engineer across software, hardware and research: deep in software, deep in hardware, with systems thinking connecting them. I led EEPISAT, a 20+ person CanSat team, to 3rd place at the AAS CanSat Competition in the USA.</p>
+    <dl class="kv"><div><dt>Education</dt><dd>B.ASc Informatics Engineering, Politeknik Elektronika Negeri Surabaya (PENS), 2022 – 2026</dd></div><div><dt>Languages</dt><dd>Indonesian (native) · English (professional)</dd></div><div><dt>Open to</dt><dd>Deep tech, aerospace, computer vision, first-principles engineering</dd></div></dl>
+    <p><a class="btn" href="/me/">Read the long version</a></p>
+  </div></section>
 
-    <div class="footer__scene">
-      <canvas id="night-canvas" aria-hidden="true"></canvas>
-      <div class="footer__mode">
-        <span class="mono">Paint it</span>
-        <div class="mode" role="group" aria-label="Graphics color">
-          <button class="mode__btn" type="button" data-mode="mono" aria-pressed="true" aria-label="Mono graphics" title="Mono graphics"><i class="mode__ico mode__ico--mono" aria-hidden="true"></i>Mono</button>
-          <button class="mode__btn" type="button" data-mode="color" aria-pressed="false" aria-label="Color graphics" title="Color graphics"><i class="mode__ico mode__ico--color" aria-hidden="true"></i>Color</button>
-        </div>
-      </div>
-      <div class="footer__bar">
-        <div class="wrap mono">
-          <span>© <span data-year>2026</span> Muhammad Tsaqif Mukhayyar</span>
-          <span class="footer__coords">7.2575° S, 112.7521° E · <span data-clock="long">--:--:-- WIB</span></span>
-          <span>Rendered live in <span id="dotcount">—</span> dots</span>
-          <button class="still-btn still-btn--text" type="button" aria-pressed="false"><i class="still-btn__ico" aria-hidden="true"></i><span class="still-btn__text">Pause motion</span></button>
-          <a class="footer__top" href="#top">Back to top <i aria-hidden="true">↑</i></a>
-        </div>
-      </div>
+  <section class="win" id="win-services" hidden aria-label="Services"><header class="win__h"><h2>Services</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+    <div class="cards">
+      <article><h3>01 · Web &amp; mobile apps</h3><p>MVPs and production apps, from the first screen to deploy.</p><ul><li>Product scoping &amp; user flows</li><li>Web and mobile front ends</li><li>APIs, databases, auth, payments</li><li>CI/CD, hosting, monitoring</li></ul><p class="dim">React · Next.js · Flutter · FastAPI · Hono · PostgreSQL</p></article>
+      <article><h3>02 · AI features</h3><p>AI that does real work inside your product — measured, not just demoed.</p><ul><li>Chat and search over your data</li><li>Plain-language analytics (NL → SQL → charts)</li><li>Document and data extraction</li><li>Computer vision on the device</li></ul><p class="dim">LLMs · tool calling · RAG · CLIP · Python</p></article>
+      <article><h3>03 · Modernize &amp; scale</h3><p>Legacy apps rebuilt on a modern stack — faster, and easier to change.</p><ul><li>Step-by-step rewrites, no big bang</li><li>Performance work (LCP −90% on a defense app)</li><li>Docker, CI/CD and OTA for device fleets</li><li>Reliability and cloud costs</li></ul><p class="dim">Docker · GitHub Actions · Cloudflare · GCP · AWS</p></article>
     </div>
-  </footer>
+    <p><b>It touches hardware?</b> I write that part too — firmware for ESP32, Teensy and Raspberry Pi, sensors, radios and ground stations. Flight-tested on CanSats and rockets.</p>
+    <h3 class="sub">How I work</h3>
+    <ol class="steps"><li><b>Intro call</b> Free, 30 minutes. We talk about the problem and the people it’s for, not the stack.</li><li><b>Plan</b> A short written plan: what we build first, the milestones and a price.</li><li><b>Build</b> Weekly demos you can click, code in your repository from day one, written updates.</li><li><b>Launch</b> Deployed to production with docs and a handover call. I stay reachable for fixes.</li></ol>
+  </div></section>
 
-  <script src="/assets/js/halftone.js" defer></script>
-  <script src="/assets/js/scenes/projects.js" defer></script>
-  <script src="/assets/js/scenes/pcb.js" defer></script>
-  <script src="/assets/js/scenes/planet.js" defer></script>
-  <script src="/assets/js/scenes/night.js" defer></script>
-  <script src="/assets/js/home.js?v=20261218b" defer></script>
-  <script src="/assets/js/cal.js" defer></script>
+  <section class="win" id="win-pricing" hidden aria-label="Pricing"><header class="win__h"><h2>Pricing · USD</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+    <div class="cards cards--4">
+      <article><h3>Consult call</h3><p class="price">$100 <small>/ session</small></p><p>An hour on your stack, architecture, a vendor quote or a build-vs-buy decision.</p><p><a class="btn" href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">Book a session</a></p></article>
+      <article><h3>AI feature</h3><p class="price"><small>from</small> $1,500</p><p>One AI capability in a product you already run — a working prototype first, an evaluation set, deployed into your stack.</p><p><a class="btn" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Discuss your feature</a></p></article>
+      <article class="hot"><h3>MVP build</h3><p class="price"><small>from</small> $3,000</p><p>From idea to a launched v1 in 4–8 weeks: web or mobile app, API, database, auth and admin.</p><p><a class="btn btn--hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Plan your MVP</a></p></article>
+      <article><h3>Part-time engineer</h3><p class="price"><small>from</small> $1,500 <small>/ month</small></p><p>Me on your team, part-time: features, fixes, code review and infrastructure. Month to month.</p><p><a class="btn" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Book an intro call</a></p></article>
+    </div>
+    <p class="dim">Prices in USD, excluding third-party costs (hosting, APIs, hardware). Every project starts with a free 30-minute intro call.</p>
+  </div></section>
+
+  <section class="win" id="win-experience" hidden aria-label="Experience"><header class="win__h"><h2>Experience</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-exp"></div></section>
+  <section class="win" id="win-awards" hidden aria-label="Awards"><header class="win__h"><h2>Awards &amp; talks</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-awd"></div></section>
+  <section class="win" id="win-writing" hidden aria-label="Writing"><header class="win__h"><h2>Writing</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b" id="w-wrt"></div></section>
+
+  <section class="win" id="win-faq" hidden aria-label="FAQ"><header class="win__h"><h2>FAQ</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b faq">
+    <h3>What kind of projects are a good fit?</h3><p>New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware — sensors, devices, radios — even better.</p>
+    <h3>How do we start?</h3><p>Book a free 30-minute intro call. If it’s a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it.</p>
+    <h3>How does pricing work?</h3><p>The prices are starting points. Fixed-scope work gets a fixed quote after the intro call; ongoing work is billed monthly.</p>
+    <h3>You’re in Indonesia — how does remote work go?</h3><p>I work from Surabaya (UTC+7) with clients anywhere. My day overlaps with Asia and Australia, and with Europe in the afternoon. Updates are written, so nothing waits on a meeting.</p>
+    <h3>Who owns the code?</h3><p>You do. The code lives in your repository from day one, and everything built for you is yours once it’s paid for. Happy to sign an NDA before we talk details.</p>
+    <h3>Can you also do the hardware side?</h3><p>Yes. I’ve written flight firmware for CanSats and rockets, built ground stations and a 4 km radio link, and run computer vision on a Raspberry Pi.</p>
+  </div></section>
+
+  <section class="win" id="win-contact" hidden aria-label="Contact"><header class="win__h"><h2>Contact</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
+    <p class="lead">Have an idea? Let’s ship it. Replies within a day.</p>
+    <p class="op__cta"><a class="btn btn--hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Book a free intro call</a><a class="btn" href="mailto:m3g3nz2@gmail.com">m3g3nz2@gmail.com</a></p>
+    <p><a href="https://github.com/mukhayyar" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">cal.com/tsaqif-mukhayyar</a></p>
+  </div></section>
+</div>
+<noscript><p style="padding:16px;color:#cfe9f7">This page needs JavaScript for the project display. <a href="/classic/" style="color:#5fd4ff">Open the classic site</a>.</p></noscript>
+<script src="/assets/js/deck.js?v=20261218c" defer></script>
 </body>
 </html>

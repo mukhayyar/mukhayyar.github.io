@@ -15,7 +15,8 @@
       "Public board library"
     ],
     "tech": "TypeScript · React · TanStack · Effect · tscircuit · Claude tool-calling agent · ngspice · avr8js · Bun · PostgreSQL",
-    "url": "https://rekafab.mukhayyar.my.id"
+    "url": "https://rekafab.mukhayyar.my.id",
+    "offline": true
   },
   {
     "name": "PestaPix",
