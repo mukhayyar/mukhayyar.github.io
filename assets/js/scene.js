@@ -429,16 +429,18 @@ function start() {
   });
 
   /* ------------------------------------------------------------ camera + interaction */
-  let W = 1, H = 1, dist = 3.6, panRange = 0, pan = 0, panTo = 0;
+  let W = 1, H = 1, dist = 3.6, panRange = 0, pan = 0, panTo = 0, camY = 1.42, restY = 0.74;
   const mouse = new THREE.Vector2(0, 0), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const v = new THREE.Vector3();
   let hover = null, winsOpen = 0, focus = null, zoom = 0, lookX = 0, lookY = 0.74;
   const resize = () => {
     W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
     camera.aspect = W / H;
-    camera.fov = camera.aspect < 0.7 ? 58 : camera.aspect < 1 ? 46 : 34;
+    // a tall phone looks down at the desk from higher up and closer, so the scene fills the screen
+    const tall = camera.aspect < 0.7;
+    camera.fov = tall ? 50 : camera.aspect < 1 ? 46 : 34; camY = tall ? 2.5 : 1.42; restY = tall ? 0.42 : 0.74;
     const t = Math.tan((camera.fov * PI) / 360);
-    dist = Math.min(5.6, Math.max(3.9, 2.3 / (t * camera.aspect)));
+    dist = tall ? 4.7 : Math.min(5.6, Math.max(3.9, 2.3 / (t * camera.aspect)));
     panRange = Math.max(0, 2.2 - t * dist * camera.aspect);
     camera.updateProjectionMatrix();
     if (panRange > 0.3) document.getElementById('hint').textContent = 'Drag sideways to look around · tap things to open them';
@@ -486,12 +488,12 @@ function start() {
     const raw = clock.getDelta(), dt = Math.min(0.05, raw), rdt = Math.min(0.3, raw), t = clock.elapsedTime, k = 1 - Math.pow(0.001, dt);
     pan += (panTo - pan) * k;
     zoom += ((focus ? 1 : 0) - zoom) * k * 0.7;
-    const fx = focus ? focus.base.x * 0.45 : 0, fy = focus ? Math.min(1.3, focus.base.y * 0.5 + 0.66) : 0.74;
+    const fx = focus ? focus.base.x * 0.45 : 0, fy = focus ? Math.min(1.3, focus.base.y * 0.5 + 0.66) : restY;
     lookX += (pan + fx - lookX) * k * 0.7; lookY += (fy - lookY) * k * 0.7;
     const mx = still ? 0 : mouse.x, my = still ? 0 : mouse.y;
     if (intro > 0.001 && !first) intro += (0 - intro) * (1 - Math.pow(0.02, dt)); else if (!first) intro = 0;
     const e = intro * intro;
-    camera.position.set(lookX + mx * 0.22 - e * 1.5, 1.42 - my * 0.1 - zoom * 0.12 + e * 1.1, dist - zoom * 0.55 + e * 2.6);
+    camera.position.set(lookX + mx * 0.22 - e * 1.5, camY - my * 0.1 - zoom * 0.12 + e * 1.1, dist - zoom * 0.55 + e * 2.6);
     camera.lookAt(lookX + mx * 0.04, lookY, -0.2);
     const dn = night ? 1 : 0; if (Math.abs(dn - dusk) > 0.002) { dusk += (dn - dusk) * (1 - Math.pow(0.03, dt)); light(dusk); }
     // rocket: lights its motor and leaves while Awards is open, settles back on the pad after

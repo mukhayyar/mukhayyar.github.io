@@ -239,3 +239,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* night */
 html.is-night .tag b { box-shadow: 0 0 0 1px rgba(255, 200, 140, .25), 0 8px 24px -8px rgba(255, 150, 60, .5); }
+
+/* pricing plans */
+.plan { position: relative; } .plan header { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; } .plan header .badge { margin: 0; } .plan.hot header .badge { background: var(--hot); color: #fff; }
+.plan__when { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); } .plan__when .ico { width: 12px; height: 12px; }
+.plan .ticks { display: grid; gap: 4px; font-size: 13.5px; line-height: 1.45; }
+.plan__flag { position: absolute; top: -11px; right: 16px; padding: 5px 10px; border-radius: 99px; background: var(--hot); color: #fff; font: 600 9.5px/1 var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase; transform: rotate(2deg); box-shadow: 0 6px 14px -6px rgba(200, 72, 26, .7); }
+.win--big-cards { width: min(900px, calc(100vw - 32px)); }
+/* phones: say what I do, above the desk */
+@media (max-width: 820px) and (min-height: 561px) { .top { flex-wrap: wrap; } .top__id p { display: block; margin-top: 8px; max-width: 26ch; font-size: 15px; line-height: 1.35; color: var(--tx); opacity: .85; } }
