@@ -35,7 +35,7 @@
     getJSON('/data/profile.json', {}),
     getJSON('/data/experience.json', []),
     getJSON('/data/eepisat.json', []),
-    getJSON('/data/projects.json', []),
+    getJSON('/data/projects.json?v=20261218b', []),
     getJSON('/data/achievements.json', {}),
     getJSON('/data/postits.json', {}),
     getJSON('/blog/posts.json', []),
@@ -205,7 +205,7 @@
           <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">${esc(p.host || '')}</b></span>
             <img src="${esc(p.shot)}" alt="Screenshot of ${esc(p.name)}" width="1280" height="800" loading="lazy" decoding="async"></span>
           <span class="live__kind mono">${esc(p.kind || 'Live')}</span>
-          <span class="live__name">${esc(p.name)} <span class="live__arrow" aria-hidden="true">${ARROW}</span></span>
+          <span class="live__name">${esc(p.name)} <span class="live__arrow" aria-hidden="true">${ARROW.replace('<svg ', '<svg width="14" height="14" ')}</span></span>
           <span class="live__desc">${esc(p.desc)}</span>
           <span class="live__tech mono">${NB(p.tech || '')}</span>
         </a>
