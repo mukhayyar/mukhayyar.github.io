@@ -1,7 +1,7 @@
 /* Mission-control home page: project display, clocks, globe, windows. */
 (() => {
   'use strict';
-  const V = '20261218c';
+  const V = '20261218d';
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = (n) => String(n).padStart(2, '0');
@@ -33,7 +33,7 @@
     const url = p.offline ? '' : safeUrl(p.url), repo = safeUrl(p.repo);
     $('#pl-count').textContent = `${pad(cur + 1)} / ${pad(projects.length)}`;
     $('#pl-kind').textContent = p.offline ? 'In the hangar · offline' : (p.kind || (url ? 'Live' : 'Archive'));
-    $('#pl-kind').style.color = url ? '' : 'var(--dim)';
+    $('#pl-kind').style.color = url || p.kind ? '' : 'var(--dim)';
     $('#pl-name').textContent = p.name;
     $('#pl-host').textContent = p.host || (url ? new URL(url, location.href).host : 'no public link');
     $('#pl-desc').textContent = p.desc || '';
@@ -43,7 +43,7 @@
     shot.setAttribute('aria-label', url ? `Open ${p.name}` : p.name);
     $('#pl-view').innerHTML = p.shot
       ? `<img src="${esc(p.shot)}" alt="Screenshot of ${esc(p.name)}" width="1280" height="800" decoding="async">`
-      : `<span class="shot__ph"><span><b>${esc(p.name)}</b><span>${url ? 'Open to view' : 'No public build · details on the right'}</span></span></span>`;
+      : `<span class="shot__ph"><span><b>${esc(p.name)}</b><span>${url ? 'Open to view' : 'No public build'}</span></span></span>`;
     $('#pl-cta').innerHTML = (url ? `<a class="btn btn--hot" href="${esc(url)}" target="_blank" rel="noopener">Launch ↗</a>` : '')
       + (repo ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">Source</a>` : '');
     document.querySelectorAll('#bay button').forEach((b, k) => {

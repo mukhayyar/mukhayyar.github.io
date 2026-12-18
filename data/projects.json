@@ -47,6 +47,22 @@
     "url": "https://umroharaya.com"
   },
   {
+    "name": "Invoice A-Raya",
+    "kind": "Client · in production",
+    "host": "invoice.umroharaya.com · staff only",
+    "shot": "/assets/shots/invoice-araya.jpg",
+    "desc": "The invoice system a travel agency runs on: staff issue ticketing, tour, hotel and umrah invoices from one generator, and the owner sees revenue by service, office, staff and sub-agent. It has recorded billions of rupiah in invoices across three offices.",
+    "tech": "React · TanStack Start · Supabase · PostgreSQL · Docker"
+  },
+  {
+    "name": "Teras A-Raya — Simple Warung POS",
+    "kind": "Client · in production",
+    "host": "teras.umroharaya.com · staff only",
+    "shot": "/assets/shots/teras-araya.jpg",
+    "desc": "A cashier app for a small warung and café: tap products to sell, take cash, QRIS or transfer, and track stock as it goes. The admin side shows today's sales against yesterday, recaps, stock and expenses.",
+    "tech": "React 19 · TanStack Router · Hono · PostgreSQL · Tailwind · Docker"
+  },
+  {
     "name": "PKM Explorer",
     "desc": "A searchable database of 30,000+ funded PKM proposal titles from 10 years: smart search, campus and lecturer rankings, a map of 900+ campuses, trend analysis and title tips. The whole database runs in the browser.",
     "tech": "React · SQLite (WASM) · Leaflet · Vite · Cloudflare",

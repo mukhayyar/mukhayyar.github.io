@@ -35,7 +35,7 @@
     getJSON('/data/profile.json', {}),
     getJSON('/data/experience.json', []),
     getJSON('/data/eepisat.json', []),
-    getJSON('/data/projects.json?v=20261218b', []),
+    getJSON('/data/projects.json?v=20261218d', []),
     getJSON('/data/achievements.json', {}),
     getJSON('/data/postits.json', {}),
     getJSON('/blog/posts.json', []),
@@ -194,8 +194,8 @@
   function renderProjects(d) {
     const list = $('#projects-list');
     // Projects with a screenshot are shown as cards ("Live now"); the rest stay in the numbered list.
-    const listed = d.projects.filter((p) => !p.featured && !p.shot);
-    const live = d.projects.filter((p) => !p.featured && p.shot);
+    const listed = d.projects.filter((p) => !p.featured && !(p.shot && p.url));
+    const live = d.projects.filter((p) => !p.featured && p.shot && p.url);
     d.projects = listed.concat(live, d.projects.filter((p) => p.featured));
     const lives = $('#lives-list');
     if (lives && live.length) {
