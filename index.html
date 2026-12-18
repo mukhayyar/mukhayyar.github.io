@@ -9,7 +9,7 @@
   <meta name="description" content="Freelance product engineer in Surabaya. I turn ideas into shipped software — web, mobile and AI. MVPs from $3,000, AI features from $1,500. Book a free 30-minute intro call.">
   <meta name="author" content="Muhammad Tsaqif Mukhayyar">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#05080D">
+  <meta name="theme-color" content="#0c0a09">
   <link rel="canonical" href="https://mukhayyar.my.id/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
@@ -40,114 +40,69 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218d">
+  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218e">
   <script>document.documentElement.classList.replace('no-js','js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mukhayyar.my.id/#me","name":"Muhammad Tsaqif Mukhayyar","alternateName":"Tsaqif Mukhayyar","url":"https://mukhayyar.my.id/","jobTitle":"Product Engineer","email":"mailto:m3g3nz2@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Surabaya","addressCountry":"ID"},"sameAs":["https://linkedin.com/in/tsaqifmukhayyar","https://github.com/mukhayyar","https://cal.com/tsaqif-mukhayyar"],"knowsAbout":["Web development","Mobile apps","AI features","Computer vision","Embedded firmware","Cloud infrastructure"],"makesOffer":[{"@type":"Offer","name":"Consult call","price":"100","priceCurrency":"USD"},{"@type":"Offer","name":"AI feature","priceSpecification":{"@type":"PriceSpecification","minPrice":"1500","priceCurrency":"USD"}},{"@type":"Offer","name":"MVP build","priceSpecification":{"@type":"PriceSpecification","minPrice":"3000","priceCurrency":"USD"}},{"@type":"Offer","name":"Part-time engineer","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"1500","priceCurrency":"USD","unitText":"month"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kind of projects are a good fit?","acceptedAnswer":{"@type":"Answer","text":"New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware, even better."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Book a free 30-minute intro call. If it is a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it."}},{"@type":"Question","name":"Who owns the code?","acceptedAnswer":{"@type":"Answer","text":"You do. The code lives in your repository from day one, and everything built for you is yours once it is paid for."}}]}]}</script>
 </head>
 <body>
-<div class="deck" id="deck">
-  <header class="top">
-    <a class="top__brand" href="/" aria-label="Tsaqif Mukhayyar, home"><i class="top__mark" aria-hidden="true"></i><span>TSAQIF MUKHAYYAR</span></a>
-    <p class="top__title" aria-hidden="true">MISSION CONTROL <b>//</b> PORTFOLIO</p>
-    <dl class="top__clocks">
-      <div><dt>UTC</dt><dd id="clk-utc">--:--:--</dd></div>
-      <div><dt>WIB</dt><dd id="clk-wib">--:--:--</dd></div>
-      <div class="top__date"><dt>DATE</dt><dd id="clk-date">--</dd></div>
-    </dl>
-    <a class="top__status" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener"><i class="led" aria-hidden="true"></i>OPEN FOR WORK</a>
-  </header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="tags" id="tags"></div>
+<div class="veil" id="veil"><p>Setting up the desk…</p></div>
 
-  <main class="grid" id="main">
-    <aside class="col col--l" aria-label="Operator">
-      <section class="pn" aria-labelledby="pn-op"><header class="pn__h"><h2 id="pn-op">Operator</h2><span>ID 01</span></header>
-        <div class="pn__b op">
-          <h1 class="op__name">Tsaqif Mukhayyar</h1>
-          <p class="op__role">Product engineer — web, mobile and AI, down to the firmware.</p>
-          <dl class="kv">
-            <div><dt>Base</dt><dd>Surabaya, ID · UTC+7</dd></div>
-            <div><dt>Pos</dt><dd>7.2575° S 112.7521° E</dd></div>
-            <div><dt>Edu</dt><dd>B.ASc Informatics, PENS</dd></div>
-            <div><dt>Mode</dt><dd class="ok">Freelance &amp; contract</dd></div>
-          </dl>
-          <div class="op__cta"><a class="btn btn--hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener">Book a call</a><a class="btn" href="mailto:m3g3nz2@gmail.com">Email</a></div>
-        </div>
-      </section>
-      <section class="pn" aria-labelledby="pn-rec"><header class="pn__h"><h2 id="pn-rec">Flight record</h2><span>6 CH</span></header>
-        <ul class="pn__b stats">
-          <li><b>3RD ×2</b><span>AAS CanSat, USA ’23 ’26</span></li>
-          <li><b>BEST ROCKET</b><span>TEKNOFEST ’26</span></li>
-          <li><b>−90%</b><span>page load, legacy rebuild</span></li>
-          <li><b>45 → 5 MIN</b><span>OTA rollout per device</span></li>
-          <li><b>4.2 KM</b><span>radio link, $15 antenna</span></li>
-          <li><b>IEEE ’26</b><span>edge vision paper</span></li>
-        </ul>
-      </section>
-      <section class="pn pn--grow" aria-labelledby="pn-sys"><header class="pn__h"><h2 id="pn-sys">Systems</h2><span id="sys-n">--</span></header>
-        <ul class="pn__b sys" id="sys"></ul>
-      </section>
-    </aside>
+<header class="top">
+  <div class="top__id">
+    <h1>Tsaqif Mukhayyar</h1>
+    <p>Product engineer — web, mobile and AI, down to the firmware.</p>
+  </div>
+  <div class="top__r">
+    <p class="top__clock"><span>Surabaya</span> <b id="clk-wib">--:--</b></p>
+    <a class="btn btn--hot" href="https://cal.com/tsaqif-mukhayyar/30min" target="_blank" rel="noopener"><i class="led" aria-hidden="true"></i>Book a call</a>
+  </div>
+</header>
 
-    <section class="pn main" aria-labelledby="pn-main"><header class="pn__h"><h2 id="pn-main">Primary display · payloads</h2><span id="pl-count">-- / --</span></header>
-      <div class="pn__b main__b">
-        <div class="pl">
-          <div class="pl__head">
-            <p class="pl__kind" id="pl-kind">Loading</p>
-            <h3 class="pl__name" id="pl-name">—</h3>
-          </div>
-          <div class="pl__nav"><button type="button" class="ic" id="pl-prev" aria-label="Previous project">◀</button><button type="button" class="ic" id="pl-next" aria-label="Next project">▶</button></div>
-        </div>
-        <div class="stage">
-          <a class="shot" id="pl-shot" target="_blank" rel="noopener"><i class="shot__c shot__c--a"></i><i class="shot__c shot__c--b"></i><span class="shot__bar"><i></i><b id="pl-host">—</b></span><span class="shot__view" id="pl-view"></span></a>
-          <div class="info">
-            <p class="info__desc" id="pl-desc"></p>
-            <ul class="chips" id="pl-tech"></ul>
-            <div class="info__cta" id="pl-cta"></div>
-          </div>
-        </div>
-        <ul class="bay" id="bay" aria-label="All projects"></ul>
-      </div>
-    </section>
+<p class="hint" id="hint">Everything on the desk opens something — click around</p>
 
-    <aside class="col col--r" aria-label="Station">
-      <section class="pn" aria-labelledby="pn-gt"><header class="pn__h"><h2 id="pn-gt">Ground station</h2><span>SUB</span></header>
-        <div class="pn__b gt"><canvas id="globe" width="320" height="200" aria-hidden="true"></canvas>
-          <dl class="kv kv--row"><div><dt>Session</dt><dd id="clk-up">T+00:00:00</dd></div><div><dt>Link</dt><dd class="ok">Nominal</dd></div></dl>
-        </div>
-      </section>
-      <section class="pn pn--grow" aria-labelledby="pn-log"><header class="pn__h"><h2 id="pn-log">Mission log</h2><span>2019 →</span></header>
-        <ol class="pn__b log" id="log"></ol>
-      </section>
-      <section class="pn" aria-labelledby="pn-com"><header class="pn__h"><h2 id="pn-com">Comms</h2><span>4 CH</span></header>
-        <ul class="pn__b com">
-          <li><a href="https://github.com/mukhayyar" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="mailto:m3g3nz2@gmail.com">Email</a></li>
-          <li><a href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">Calendar</a></li>
-        </ul>
-      </section>
-    </aside>
-  </main>
-
-  <nav class="dock" aria-label="Sections">
-    <button type="button" data-win="about">About</button>
-    <button type="button" data-win="services">Services</button>
-    <button type="button" data-win="pricing">Pricing</button>
-    <button type="button" data-win="experience">Experience</button>
-    <button type="button" data-win="awards">Awards</button>
-    <button type="button" data-win="writing">Writing</button>
-    <button type="button" data-win="faq">FAQ</button>
-    <button type="button" data-win="contact">Contact</button>
-    <span class="dock__sp"></span>
-    <a href="/me/">Full profile</a>
-    <a href="/classic/">Classic site</a>
-  </nav>
-</div>
+<nav class="dock" aria-label="Sections">
+  <button type="button" data-win="projects">Projects</button>
+  <button type="button" data-win="about">About</button>
+  <button type="button" data-win="services">Services</button>
+  <button type="button" data-win="pricing">Pricing</button>
+  <button type="button" data-win="experience">Experience</button>
+  <button type="button" data-win="awards">Awards</button>
+  <button type="button" data-win="writing">Writing</button>
+  <button type="button" data-win="faq">FAQ</button>
+  <button type="button" data-win="contact">Contact</button>
+  <span class="dock__sp"></span>
+  <a href="/me/">Full profile</a>
+  <a href="/classic/">Classic site</a>
+</nav>
 
 <div class="wins" id="wins">
+  <section class="win win--wide" id="win-projects" hidden aria-label="Projects"><header class="win__h"><h2>Projects <span id="pl-count">-- / --</span></h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b main__b">
+    <div class="pl">
+      <div class="pl__head"><p class="pl__kind" id="pl-kind">Loading</p><h3 class="pl__name" id="pl-name">—</h3></div>
+      <div class="pl__nav"><button type="button" class="ic" id="pl-prev" aria-label="Previous project">◀</button><button type="button" class="ic" id="pl-next" aria-label="Next project">▶</button></div>
+    </div>
+    <div class="stage">
+      <a class="shot" id="pl-shot" target="_blank" rel="noopener"><span class="shot__bar"><i></i><b id="pl-host">—</b></span><span class="shot__view" id="pl-view"></span></a>
+      <div class="info"><p class="info__desc" id="pl-desc"></p><ul class="chips" id="pl-tech"></ul><div class="info__cta" id="pl-cta"></div></div>
+    </div>
+    <ul class="bay" id="bay" aria-label="All projects"></ul>
+  </div></section>
+
   <section class="win" id="win-about" hidden aria-label="About"><header class="win__h"><h2>About</h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b">
     <p class="lead">I’m Tsaqif Mukhayyar, a product engineer in Surabaya. I help founders and teams go from an idea to a product people use — scoped, built and shipped by one engineer, down to the firmware when it touches hardware.</p>
     <p>Engineer across software, hardware and research: deep in software, deep in hardware, with systems thinking connecting them. I led EEPISAT, a 20+ person CanSat team, to 3rd place at the AAS CanSat Competition in the USA.</p>
     <dl class="kv"><div><dt>Education</dt><dd>B.ASc Informatics Engineering, Politeknik Elektronika Negeri Surabaya (PENS), 2022 – 2026</dd></div><div><dt>Languages</dt><dd>Indonesian (native) · English (professional)</dd></div><div><dt>Open to</dt><dd>Deep tech, aerospace, computer vision, first-principles engineering</dd></div></dl>
+    <h3 class="sub">Flight record</h3>
+    <ul class="stats">
+      <li><b>3RD ×2</b><span>AAS CanSat, USA ’23 ’26</span></li>
+      <li><b>BEST ROCKET</b><span>TEKNOFEST ’26</span></li>
+      <li><b>−90%</b><span>page load, legacy rebuild</span></li>
+      <li><b>45 → 5 MIN</b><span>OTA rollout per device</span></li>
+      <li><b>4.2 KM</b><span>radio link, $15 antenna</span></li>
+      <li><b>IEEE ’26</b><span>edge vision paper</span></li>
+    </ul>
     <p><a class="btn" href="/me/">Read the long version</a></p>
   </div></section>
 
@@ -191,7 +146,8 @@
     <p><a href="https://github.com/mukhayyar" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/tsaqifmukhayyar" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cal.com/tsaqif-mukhayyar" target="_blank" rel="noopener">cal.com/tsaqif-mukhayyar</a></p>
   </div></section>
 </div>
-<noscript><p style="padding:16px;color:#cfe9f7">This page needs JavaScript for the project display. <a href="/classic/" style="color:#5fd4ff">Open the classic site</a>.</p></noscript>
-<script src="/assets/js/deck.js?v=20261218d" defer></script>
+<noscript><p style="padding:16px;color:#f3e9dc">This page needs JavaScript. <a href="/classic/" style="color:#ffb86b">Open the classic site</a>.</p></noscript>
+<script src="/assets/js/deck.js?v=20261218e" defer></script>
+<script type="module" src="/assets/js/scene.js?v=20261218e"></script>
 </body>
 </html>
