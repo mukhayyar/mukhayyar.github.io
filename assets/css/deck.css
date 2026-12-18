@@ -219,3 +219,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .track li { padding: 0 0 14px 40px; } .track li::after { left: 13px; right: auto; top: 28px; bottom: 0; width: 2px; height: auto; background: var(--ln); }
   .win__b .tl > li { grid-template-columns: minmax(0, 1fr); padding-left: 22px; row-gap: 6px; } .tl > li::after { left: 5px; } .tl__when { text-align: left; } .tl__when::after { right: auto; left: -22px; } .tl__when b, .tl__when em { display: inline-block; margin: 0 8px 0 0; }
 }
+
+/* ---------- phones held sideways and other short screens ---------- */
+@media (max-height: 560px) {
+  .top { padding: 10px 14px; } .top h1 { font-size: 17px; } .top__id p { display: none; } .hint { bottom: 60px; }
+  .dock { left: 8px; right: 8px; bottom: 6px; height: 40px; }
+  .win, .win--wide { left: 8px; right: 8px; top: 8px; bottom: 52px; width: auto; height: auto; max-height: none; transform: none; animation-name: sheet-in; } .win.is-closing { animation-name: sheet-out; }
+  .win__h { padding: 16px 20px 8px; } .win__h h2 { font-size: 22px; } .win__h h2::before { display: inline; margin: 0 10px 0 0; } .win__x { width: 34px; height: 34px; }
+  .win__b { padding: 4px 20px 18px; } .win--wide { padding: 6px; } .win--wide .win__h { padding: 10px 14px 6px; }
+  .win--wide .win__b { display: block; overflow: auto; padding: 6px 14px 14px; } .win--wide .pl { margin-bottom: 10px; } .win__b .pl__name { font-size: 24px; }
+  .win--wide .stage { height: 250px; flex: none; margin-bottom: 10px; } .win--wide .bay { max-height: none; }
+}
+@keyframes sheet-in { from { opacity: 0; transform: translateY(60%); } } @keyframes sheet-out { to { opacity: 0; transform: translateY(40%); } }
+/* small phones */
+@media (max-width: 400px) { .top h1 { font-size: 18px; } .top .btn { padding: 9px 12px; font-size: 10px; } .dock button, .dock a { padding: 9px 10px; font-size: 10.5px; letter-spacing: .1em; } .win__h h2 { font-size: 25px; } .win__b .stats--ico b { font-size: 17px; } .win__b .stats--4 b { font-size: 24px; } }
+/* touch: nothing depends on hover, and targets are finger-sized */
+@media (hover: none) { .tag b { padding: 8px 11px; } .win__x { width: 42px; height: 42px; } .win--wide .ic { width: 42px; height: 42px; } .win--wide .bay button { padding: 12px 12px; } .dock { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; } }
+.dock { scrollbar-width: none; } .dock::-webkit-scrollbar { display: none; }
+
+/* night */
+html.is-night .tag b { box-shadow: 0 0 0 1px rgba(255, 200, 140, .25), 0 8px 24px -8px rgba(255, 150, 60, .5); }

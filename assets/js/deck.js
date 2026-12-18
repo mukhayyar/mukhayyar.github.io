@@ -1,7 +1,7 @@
 /* Mission-control home page: project display, clocks, globe, windows. */
 (() => {
   'use strict';
-  const V = '20261218h';
+  const V = '20261218j';
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = (n) => String(n).padStart(2, '0');
@@ -105,11 +105,12 @@
     w.style.transform = ''; w.dataset.dx = 0; w.dataset.dy = 0;
     w.hidden = true; void w.offsetWidth; w.hidden = false; // restart the entrance
     $('.win__b', w).scrollTop = 0;
-    front(w); dockBtn(id)?.setAttribute('aria-pressed', 'true'); shade.classList.add('is-on');
+    front(w); dockBtn(id)?.setAttribute('aria-pressed', 'true'); shade.classList.add('is-on'); openedAt = performance.now();
     $('.win__x', w).focus({ preventScroll: true });
     tell();
   };
-  shade.addEventListener('click', () => open.slice().forEach(closeWin));
+  let openedAt = 0;
+  shade.addEventListener('click', () => { if (performance.now() - openedAt > 450) open.slice().forEach(closeWin); });
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const r = b.getBoundingClientRect(); openWin(b.dataset.open, true, { x: r.left + r.width / 2, y: r.top }); });
   // the 3D scene asks for windows and projects through these
   addEventListener('deck:open', (e) => { if (e.detail.project != null) show(e.detail.project, true); openWin(e.detail.id, true, e.detail.origin); });

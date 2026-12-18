@@ -110,7 +110,7 @@ function start() {
   const skirt = box(9, 0.07, 0.03, std(0x15171a)); skirt.position.set(0, 0.035, -0.83); scene.add(skirt);
 
   /* ------------------------------------------------------------ light */
-  scene.add(new THREE.HemisphereLight(0xa9bbdc, 0x3a2616, 0.95));
+  const hemi = new THREE.HemisphereLight(0xa9bbdc, 0x3a2616, 0.95); scene.add(hemi);
   const wash = new THREE.SpotLight(0xffd9b0, 14, 7, 1.0, 0.9, 1.2); wash.position.set(0.4, 3.1, 1.6); wash.target.position.set(0.4, 1.3, -0.85); scene.add(wash, wash.target);
   const key = new THREE.DirectionalLight(0xffe2c0, 2.6);
   key.position.set(-2.2, 3.4, 2.6); key.castShadow = true;
@@ -176,11 +176,16 @@ function start() {
   }
 
   /* ------------------------------------------------------------ rocket → awards */
+  const rocket = { g: null, r: null, flame: null, light: null, y: 0, v: 0, fire: 0, go: false };
   {
-    const g = new THREE.Group(), white = std(0xf1ede6, { roughness: 0.35 }), orange = std(0xff5a2c, { roughness: 0.4 }), dark = std(0x1c1d20, { roughness: 0.5 });
+    const g = new THREE.Group(); rocket.g = g; const white = std(0xf1ede6, { roughness: 0.35 }), orange = std(0xff5a2c, { roughness: 0.4 }), dark = std(0x1c1d20, { roughness: 0.5 });
     const base = cyl(0.17, 0.19, 0.035, dark, 40); g.add(base);
     const rod = cyl(0.008, 0.008, 0.62, std(0x9aa0a8, { metalness: 0.8, roughness: 0.3 }), 8); rod.position.set(0.1, 0.33, 0); g.add(rod);
-    const r = new THREE.Group(); r.position.y = 0.1; g.add(r);
+    const r = new THREE.Group(); r.position.y = 0.1; g.add(r); rocket.r = r;
+    const fl = new THREE.Group(); fl.position.y = -0.055; r.add(fl); rocket.flame = fl;
+    const cone = (rad, len, color, op) => { const m = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 20, 1, true), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = PI; m.position.y = -len / 2; return m; };
+    fl.add(cone(0.05, 0.42, 0xff7a2a, 0.75), cone(0.03, 0.26, 0xffe9a8, 0.95)); fl.visible = false;
+    rocket.light = new THREE.PointLight(0xff8a3d, 0, 2.4, 2); rocket.light.position.y = -0.15; r.add(rocket.light);
     const body = cyl(0.075, 0.075, 0.72, white); r.add(body);
     const band = cyl(0.0765, 0.0765, 0.07, orange); band.position.y = 0.4 + 0.035; r.add(band);
     const band2 = cyl(0.0765, 0.0765, 0.03, dark); band2.position.y = 0.2; r.add(band2);
@@ -220,7 +225,8 @@ function start() {
     g.add(mesh(new THREE.TubeGeometry(path, 40, 0.013, 10), m));
     const shade = mesh(new THREE.CylinderGeometry(0.05, 0.15, 0.17, 32, 1, true), std(0xff5a2c, { roughness: 0.4, side: THREE.DoubleSide })); shade.position.set(0.47, 0.84, 0); shade.rotation.z = 0.35; g.add(shade);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe9c4 })); bulb.position.set(0.485, 0.8, 0); g.add(bulb);
-    g.position.set(-2.0, 0, -0.3); g.rotation.y = -0.85; scene.add(g);
+    g.position.set(-2.0, 0, -0.3); g.rotation.y = -0.85;
+    thing(g, { id: 'lights', label: 'Light switch', anchor: new THREE.Vector3(0.25, 1.02, 0.25) });
     cable([[-2.1, 0.012, -0.36], [-2.22, 0.006, -0.5], [-2.2, 0.006, -0.7], [-2.35, 0.006, -0.8], [-2.9, 0.006, -0.8]], 0.006);
   }
 
@@ -391,6 +397,28 @@ function start() {
     g.position.set(-1.05, 1.62, -0.82); g.scale.setScalar(0.85); scene.add(g);
   }
 
+  /* ------------------------------------------------------------ dust in the light */
+  const DUST = 140, dustPos = new Float32Array(DUST * 3), dustSeed = [];
+  for (let i = 0; i < DUST; i++) { dustPos.set([-2.4 + Math.random() * 4.8, 0.1 + Math.random() * 1.9, -0.6 + Math.random() * 2.2], i * 3); dustSeed.push(Math.random() * 6.28, 0.3 + Math.random() * 0.7); }
+  const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dustTex = paint(32, 32, (g) => { const r = g.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 32, 32); });
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ map: dustTex, color: 0xffd9a8, size: 0.022, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
+  if (!still) scene.add(dust);
+
+  /* ------------------------------------------------------------ day and night: it is dark here when it is dark in Surabaya */
+  const wibHour = (new Date().getUTCHours() + 7) % 24;
+  let night = wibHour >= 18 || wibHour < 6, dusk = night ? 1 : 0;
+  try { const saved = sessionStorage.getItem('deck-night'); if (saved) night = saved === '1'; } catch {}
+  const mix = (a, b, n) => a + (b - a) * n, bgDay = new THREE.Color(0x0c0a09), bgNight = new THREE.Color(0x030305);
+  const light = (n) => {
+    hemi.intensity = mix(0.95, 0.07, n); key.intensity = mix(2.6, 0.1, n); wash.intensity = mix(14, 0.8, n);
+    lampLight.intensity = mix(9, 34, n); lampLight.distance = mix(3.2, 4.6, n); glow.intensity = mix(0.9, 3.4, n); glow.distance = mix(2.6, 4.2, n);
+    scene.environmentIntensity = mix(0.55, 0.1, n); renderer.toneMappingExposure = mix(1.15, 1.3, n);
+    scene.background.copy(bgDay).lerp(bgNight, n); scene.fog.color.copy(scene.background); dust.material.opacity = mix(0.22, 0.6, n);
+    document.documentElement.classList.toggle('is-night', n > 0.5);
+  };
+  light(dusk);
+
   /* ------------------------------------------------------------ labels */
   const tags = hot.filter((d) => !d.quiet).map((d) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tag';
@@ -408,7 +436,7 @@ function start() {
   const resize = () => {
     W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
     camera.aspect = W / H;
-    camera.fov = camera.aspect < 1 ? 46 : 34;
+    camera.fov = camera.aspect < 0.7 ? 58 : camera.aspect < 1 ? 46 : 34;
     const t = Math.tan((camera.fov * PI) / 360);
     dist = Math.min(5.6, Math.max(3.9, 2.3 / (t * camera.aspect)));
     panRange = Math.max(0, 2.2 - t * dist * camera.aspect);
@@ -424,17 +452,25 @@ function start() {
     let o = hit.object; while (o && !o.userData.hs) o = o.parent;
     return o ? o.userData.hs : null;
   };
-  const open = (d) => { focus = d; v.copy(d.anchor).add(d.group.position).project(camera); send('deck:open', { id: d.id, project: d.project, origin: { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H + 30 } }); document.getElementById('hint').classList.add('is-off'); };
+  const open = (d) => {
+    if (d.id === 'lights') { night = !night; try { sessionStorage.setItem('deck-night', night ? '1' : '0'); } catch {} return; }
+    if (d.id === 'awards' && !still) rocket.go = true;
+    focus = d; v.copy(d.anchor).add(d.group.position).project(camera); send('deck:open', { id: d.id, project: d.project, origin: { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H + 30 } }); document.getElementById('hint').classList.add('is-off'); };
   let down = null;
   canvas.addEventListener('pointermove', (e) => {
     mouse.set((e.clientX / W) * 2 - 1, (e.clientY / H) * 2 - 1);
-    if (down) { const dx = e.clientX - down.x; if (Math.abs(dx) > 6) down.moved = true; if (down.moved && panRange) panTo = Math.max(-panRange, Math.min(panRange, down.pan - (dx / W) * dist * 0.9)); }
+    if (down) { const dx = e.clientX - down.x; if (Math.abs(dx) > 8) down.moved = true; if (down.moved && panRange) panTo = Math.max(-panRange, Math.min(panRange, down.pan - (dx / W) * dist * 0.9)); }
     else { hover = pick(e.clientX, e.clientY); canvas.style.cursor = hover ? 'pointer' : panRange ? 'grab' : ''; }
   });
-  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, pan: panTo, moved: false }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointerup', (e) => { const d = down; down = null; if (d && !d.moved) { const h = pick(e.clientX, e.clientY); if (h) open(h); } });
+  // Open on the click, not on pointerup: on a touchscreen the click arrives after pointerup, and it would
+  // land on the backdrop that has just appeared and close the sheet again.
+  let dragged = false;
+  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, pan: panTo, moved: false }; dragged = false; try { canvas.setPointerCapture(e.pointerId); } catch {} });
+  const lift = () => { if (down && down.moved) dragged = true; down = null; };
+  canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('click', (e) => { if (dragged) { dragged = false; return; } const h = pick(e.clientX, e.clientY); if (h) open(h); });
   canvas.addEventListener('pointerleave', () => { hover = null; });
-  addEventListener('deck:wins', (e) => { winsOpen = e.detail.open.length; if (!winsOpen) focus = null; });
+  addEventListener('deck:wins', (e) => { winsOpen = e.detail.open.length; if (!winsOpen) focus = null; if (!e.detail.open.includes('awards')) rocket.go = false; });
   addEventListener('deck:project', (e) => setScreen(e.detail.project));
   const boot = (projects) => { pinProjects(projects); if (window.DECK) setScreen(projects[window.DECK.index]); };
   if (window.DECK) boot(window.DECK.projects); else addEventListener('deck:ready', (e) => boot(e.detail.projects), { once: true });
@@ -443,18 +479,28 @@ function start() {
 
   /* ------------------------------------------------------------ loop */
   const clock = new THREE.Clock();
-  let first = true;
+  let first = true, intro = still ? 0 : 1;
   const frame = () => {
     requestAnimationFrame(frame);
     if (document.hidden) return;
-    const dt = Math.min(0.05, clock.getDelta()), t = clock.elapsedTime, k = 1 - Math.pow(0.001, dt);
+    const raw = clock.getDelta(), dt = Math.min(0.05, raw), rdt = Math.min(0.3, raw), t = clock.elapsedTime, k = 1 - Math.pow(0.001, dt);
     pan += (panTo - pan) * k;
     zoom += ((focus ? 1 : 0) - zoom) * k * 0.7;
     const fx = focus ? focus.base.x * 0.45 : 0, fy = focus ? Math.min(1.3, focus.base.y * 0.5 + 0.66) : 0.74;
     lookX += (pan + fx - lookX) * k * 0.7; lookY += (fy - lookY) * k * 0.7;
     const mx = still ? 0 : mouse.x, my = still ? 0 : mouse.y;
-    camera.position.set(lookX + mx * 0.22, 1.42 - my * 0.1 - zoom * 0.12, dist - zoom * 0.55);
+    if (intro > 0.001 && !first) intro += (0 - intro) * (1 - Math.pow(0.02, dt)); else if (!first) intro = 0;
+    const e = intro * intro;
+    camera.position.set(lookX + mx * 0.22 - e * 1.5, 1.42 - my * 0.1 - zoom * 0.12 + e * 1.1, dist - zoom * 0.55 + e * 2.6);
     camera.lookAt(lookX + mx * 0.04, lookY, -0.2);
+    const dn = night ? 1 : 0; if (Math.abs(dn - dusk) > 0.002) { dusk += (dn - dusk) * (1 - Math.pow(0.03, dt)); light(dusk); }
+    // rocket: lights its motor and leaves while Awards is open, settles back on the pad after
+    if (rocket.go) { rocket.fire = Math.min(1, rocket.fire + rdt * 1.6); if (rocket.fire > 0.8) rocket.v += rdt * 1.5; }
+    else { rocket.fire = Math.max(0, rocket.fire - rdt * 3); rocket.v = 0; }
+    rocket.y = rocket.go ? Math.min(6, rocket.y + rocket.v * rdt) : rocket.y + (0 - rocket.y) * k * 0.6;
+    rocket.r.position.y = 0.1 + rocket.y; rocket.r.position.x = rocket.go && rocket.y < 0.02 ? (Math.random() - 0.5) * 0.004 * rocket.fire : 0;
+    rocket.flame.visible = rocket.fire > 0.02; rocket.flame.scale.set(1, rocket.fire * (0.8 + Math.random() * 0.4), 1); rocket.light.intensity = rocket.fire * (2.2 + Math.random() * 1.2);
+    if (!still) { const a = dustGeo.attributes.position; for (let i = 0; i < DUST; i++) { const ph = dustSeed[i * 2], sp = dustSeed[i * 2 + 1]; a.array[i * 3] += Math.sin(t * 0.3 * sp + ph) * 0.0006; let y = a.array[i * 3 + 1] + 0.0009 * sp; if (y > 2.1) y = 0.08; a.array[i * 3 + 1] = y; } a.needsUpdate = true; }
     hot.forEach((d) => {
       const on = hover === d && !winsOpen ? 1 : 0;
       d.lift += (on - d.lift) * k * 1.6;

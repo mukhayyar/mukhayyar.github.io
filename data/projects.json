@@ -73,12 +73,13 @@
   },
   {
     "name": "Vnansial",
-    "kind": "My product · live",
+    "kind": "Open source · live",
     "host": "vnansial.mukhayyar.my.id",
     "shot": "/assets/shots/vnansial.jpg",
     "desc": "Free financial-health tools for Indonesians: a 0–100 health score, a check of whether an investment is licensed, honest loan-interest calculators, a portfolio view and an AI assistant that answers without jargon.",
     "tech": "React · Vite · AI assistant with tool calling · market data",
-    "url": "https://vnansial.mukhayyar.my.id"
+    "url": "https://vnansial.mukhayyar.my.id",
+    "repo": "https://github.com/mukhayyar/OpenClaw2026_BRBSolo_vnansial"
   },
   {
     "name": "Taiwan Museums in 3D",
@@ -88,6 +89,40 @@
     "desc": "An interactive 3D cultural experience: three of Taiwan's museums and 18 artefacts to explore in the browser, in several languages.",
     "tech": "Vite · 3D on the web · i18n",
     "url": "https://museum.mukhayyar.my.id"
+  },
+  {
+    "name": "AGL App Store",
+    "kind": "Open source · creator",
+    "host": "github.com/mukhayyar/agl-app-store-collection",
+    "desc": "An app store for Automotive Grade Linux: secure Flatpak distribution for in-car infotainment. A Flutter client on the head unit, a gRPC backend, an admin console for moderation, and the Flatpak server and Yocto layer that put it in an AGL image. Built with the PENS team; it runs inside undash.",
+    "tech": "Flutter · Dart · Python · gRPC · Flatpak · Yocto · BitBake",
+    "repo": "https://github.com/mukhayyar/agl-app-store-collection"
+  },
+  {
+    "name": "Unlimited Indonesian Art",
+    "kind": "Open source · live",
+    "host": "art.mukhayyar.my.id",
+    "shot": "/assets/shots/art.jpg",
+    "desc": "An endless, procedurally generated scroll of Indonesian heritage: volcanoes under mega mendung batik clouds, candi temples, the wayang gunungan and pinisi ships, all drawn as SVG. The same seed always paints the same coastline, and any view downloads as a crisp SVG.",
+    "tech": "JavaScript · SVG · Perlin noise · seeded PRNG",
+    "url": "https://art.mukhayyar.my.id",
+    "repo": "https://github.com/mukhayyar/unlimited-indonesian-art"
+  },
+  {
+    "name": "Twin",
+    "kind": "Open source · macOS app",
+    "host": "github.com/mukhayyar/twin",
+    "desc": "One app, many lives. Clone any Mac app into a twin with its own isolated profile, a recoloured icon and a label badge, so a work Slack and a personal Slack run side by side without sharing a login. A SwiftUI app with a terminal UI, installable from Homebrew.",
+    "tech": "Swift · SwiftUI · Go · Bubble Tea · Homebrew",
+    "repo": "https://github.com/mukhayyar/twin"
+  },
+  {
+    "name": "cpp-everything",
+    "kind": "Open source · developer tool",
+    "host": "github.com/mukhayyar/cpp-everything",
+    "desc": "Checks a C++ port against the program it replaces: record how the Python or TypeScript original behaves, replay the same calls against the port, see where they differ, then rerun everything under AddressSanitizer and UBSan. Local only, no account, no telemetry.",
+    "tech": "C++20 · AddressSanitizer · UBSan · CMake",
+    "repo": "https://github.com/mukhayyar/cpp-everything"
   },
   {
     "name": "AHD — Adaptive Hierarchical Detection",
@@ -131,8 +166,12 @@
   },
   {
     "name": "HiFish IoT",
-    "desc": "Aquaculture IoT monitoring. Multinational team, SEIN FARM Bandung.",
-    "tech": "IoT · Hardware · Web"
+    "desc": "Monitoring for a catfish pond: sensors report water pH, temperature and how much feed is left in the tank, and a web dashboard turns them into plain statuses with a log of every reading. Built with a multinational team at SEIN FARM, Bandung; the 2023 dashboard is still online with its last readings.",
+    "tech": "IoT · Sensors (pH, temperature) · Web dashboard",
+    "kind": "IoT · 2023 field project",
+    "host": "hifish.serv00.net",
+    "shot": "/assets/shots/hifish.jpg",
+    "url": "https://hifish.serv00.net/"
   },
   {
     "name": "Ground Station (WPF)",
