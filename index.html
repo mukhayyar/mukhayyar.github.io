@@ -40,7 +40,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218k">
+  <link rel="stylesheet" href="/assets/css/deck.css?v=20261218m">
   <script>document.documentElement.classList.replace('no-js','js')</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mukhayyar.my.id/#me","name":"Muhammad Tsaqif Mukhayyar","alternateName":"Tsaqif Mukhayyar","url":"https://mukhayyar.my.id/","jobTitle":"Product Engineer","email":"mailto:m3g3nz2@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Surabaya","addressCountry":"ID"},"sameAs":["https://linkedin.com/in/tsaqifmukhayyar","https://github.com/mukhayyar","https://cal.com/tsaqif-mukhayyar"],"knowsAbout":["Web development","Mobile apps","AI features","Computer vision","Embedded firmware","Cloud infrastructure"],"makesOffer":[{"@type":"Offer","name":"Consult call","price":"100","priceCurrency":"USD"},{"@type":"Offer","name":"AI feature","priceSpecification":{"@type":"PriceSpecification","minPrice":"1500","priceCurrency":"USD"}},{"@type":"Offer","name":"MVP build","priceSpecification":{"@type":"PriceSpecification","minPrice":"3000","priceCurrency":"USD"}},{"@type":"Offer","name":"Part-time engineer","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"1500","priceCurrency":"USD","unitText":"month"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kind of projects are a good fit?","acceptedAnswer":{"@type":"Answer","text":"New products that need to reach users fast, AI features for products already in use, and older apps that need a modern stack. If the product touches hardware, even better."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Book a free 30-minute intro call. If it is a fit, you get a short written plan with scope, milestones and a price. Work starts when you approve it."}},{"@type":"Question","name":"Who owns the code?","acceptedAnswer":{"@type":"Answer","text":"You do. The code lives in your repository from day one, and everything built for you is yours once it is paid for."}}]}]}</script>
 </head>
@@ -63,6 +63,9 @@
 <p class="hint" id="hint">Everything on the desk opens something — click around</p>
 
 <nav class="dock" aria-label="Sections">
+  <button type="button" class="dock__k" id="pal-open" aria-label="Search everything"><i data-ico="search"></i><span>Search</span><kbd>⌘K</kbd></button>
+  <button type="button" class="dock__k" id="tour-open"><i data-ico="play"></i><span>Tour</span></button>
+  <span class="dock__bar"></span>
   <button type="button" data-win="projects">Projects</button>
   <button type="button" data-win="about">About</button>
   <button type="button" data-win="toolbox">Toolbox</button>
@@ -79,6 +82,20 @@
 </nav>
 
 <div class="shade" id="shade"></div>
+<div class="pal" id="pal" hidden role="dialog" aria-label="Search everything">
+  <div class="pal__box">
+    <label class="pal__in"><i data-ico="search"></i><input id="pal-q" type="text" placeholder="Search projects, tools, awards, pages…" autocomplete="off" spellcheck="false" aria-controls="pal-list"><kbd>Esc</kbd></label>
+    <ul class="pal__list" id="pal-list" role="listbox"></ul>
+    <p class="pal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span id="pal-n"></span></p>
+  </div>
+</div>
+<aside class="tour" id="tour" hidden aria-live="polite">
+  <i class="tour__bar"><i id="tour-bar"></i></i>
+  <p class="tour__n" id="tour-n"></p>
+  <h2 id="tour-t"></h2>
+  <p id="tour-d"></p>
+  <p class="tour__b"><button type="button" class="ic" id="tour-prev" aria-label="Previous stop">◀</button><button type="button" class="btn btn--hot" id="tour-go">Open</button><button type="button" class="ic" id="tour-next" aria-label="Next stop">▶</button><button type="button" class="btn" id="tour-x">End tour</button></p>
+</aside>
 <div class="wins" id="wins">
   <section class="win win--wide" id="win-projects" data-from="On the monitor" hidden aria-label="Projects"><header class="win__h"><h2 data-from="On the monitor">Projects <span id="pl-count">-- / --</span></h2><button type="button" class="win__x" aria-label="Close">×</button></header><div class="win__b main__b">
     <div class="pl">
@@ -172,7 +189,7 @@
   </div></section>
 </div>
 <noscript><p style="padding:16px;color:#f3e9dc">This page needs JavaScript. <a href="/classic/" style="color:#ffb86b">Open the classic site</a>.</p></noscript>
-<script src="/assets/js/deck.js?v=20261218l" defer></script>
-<script type="module" src="/assets/js/scene.js?v=20261218k"></script>
+<script src="/assets/js/deck.js?v=20261218m" defer></script>
+<script type="module" src="/assets/js/scene.js?v=20261218m"></script>
 </body>
 </html>

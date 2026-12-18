@@ -432,7 +432,7 @@ function start() {
   let W = 1, H = 1, dist = 3.6, panRange = 0, pan = 0, panTo = 0, camY = 1.42, restY = 0.74;
   const mouse = new THREE.Vector2(0, 0), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const v = new THREE.Vector3();
-  let hover = null, winsOpen = 0, focus = null, zoom = 0, lookX = 0, lookY = 0.74;
+  let hover = null, winsOpen = 0, focus = null, tour = false, zoom = 0, lookX = 0, lookY = 0.74;
   const resize = () => {
     W = innerWidth; H = innerHeight; renderer.setSize(W, H, false);
     camera.aspect = W / H;
@@ -474,6 +474,8 @@ function start() {
   canvas.addEventListener('pointerleave', () => { hover = null; });
   addEventListener('deck:wins', (e) => { winsOpen = e.detail.open.length; if (!winsOpen) focus = null; if (!e.detail.open.includes('awards')) rocket.go = false; });
   addEventListener('deck:project', (e) => setScreen(e.detail.project));
+  addEventListener('deck:focus', (e) => { const id = e.detail.id; tour = !!id; focus = id ? hot.find((d) => d.id === id && !d.quiet) || null : null; rocket.go = id === 'awards' && !still; if (id) document.getElementById('hint').classList.add('is-off'); });
+  addEventListener('deck:lights', () => { night = !night; try { sessionStorage.setItem('deck-night', night ? '1' : '0'); } catch {} });
   const boot = (projects) => { pinProjects(projects); if (window.DECK) setScreen(projects[window.DECK.index]); };
   if (window.DECK) boot(window.DECK.projects); else addEventListener('deck:ready', (e) => boot(e.detail.projects), { once: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawScreen);
@@ -487,8 +489,8 @@ function start() {
     if (document.hidden) return;
     const raw = clock.getDelta(), dt = Math.min(0.05, raw), rdt = Math.min(0.3, raw), t = clock.elapsedTime, k = 1 - Math.pow(0.001, dt);
     pan += (panTo - pan) * k;
-    zoom += ((focus ? 1 : 0) - zoom) * k * 0.7;
-    const fx = focus ? focus.base.x * 0.45 : 0, fy = focus ? Math.min(1.3, focus.base.y * 0.5 + 0.66) : restY;
+    zoom += ((focus ? (tour ? 2.1 : 1) : 0) - zoom) * k * 0.7;
+    const fx = focus ? focus.base.x * (tour ? 0.85 : 0.45) : 0, fy = focus ? Math.min(1.3, focus.base.y * 0.5 + 0.66) : restY;
     lookX += (pan + fx - lookX) * k * 0.7; lookY += (fy - lookY) * k * 0.7;
     const mx = still ? 0 : mouse.x, my = still ? 0 : mouse.y;
     if (intro > 0.001 && !first) intro += (0 - intro) * (1 - Math.pow(0.02, dt)); else if (!first) intro = 0;
@@ -520,7 +522,7 @@ function start() {
       const x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H;
       d.tag.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
       d.tag.style.opacity = winsOpen ? '0' : '1'; d.tag.style.pointerEvents = winsOpen ? 'none' : '';
-      d.tag.classList.toggle('is-hot', hover === d);
+      d.tag.classList.toggle('is-hot', hover === d || (tour && focus === d));
     });
     if (first) { first = false; veil.classList.add('is-off'); }
   };

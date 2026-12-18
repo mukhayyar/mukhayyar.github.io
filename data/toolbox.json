@@ -26,6 +26,29 @@
         "name": "Dart",
         "icon": "dart",
         "hex": "0175C2"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript",
+        "hex": "B8A000"
+      },
+      {
+        "name": "Swift",
+        "icon": "swift",
+        "hex": "F05138"
+      },
+      {
+        "name": "C#",
+        "short": "C#"
+      },
+      {
+        "name": "SQL",
+        "short": "SQL"
+      },
+      {
+        "name": "Bash",
+        "icon": "gnubash",
+        "hex": "4EAA25"
       }
     ]
   },
@@ -71,9 +94,73 @@
         "hex": "FCC624"
       },
       {
+        "name": "Yocto / BitBake",
+        "short": "Yo"
+      },
+      {
+        "name": "Automotive Grade Linux",
+        "short": "AGL"
+      },
+      {
+        "name": "CAN bus",
+        "short": "CAN"
+      },
+      {
+        "name": "KUKSA (vehicle signals)",
+        "short": "KU"
+      },
+      {
+        "name": "Flatpak",
+        "icon": "flatpak",
+        "hex": "4A90D9"
+      },
+      {
+        "name": "WebAssembly",
+        "icon": "webassembly",
+        "hex": "654FF0"
+      },
+      {
+        "name": "Sensors & PID control",
+        "short": "PID"
+      },
+      {
+        "name": "RF & antennas (915 MHz)",
+        "short": "RF"
+      },
+      {
+        "name": "OTA updates",
+        "short": "OTA"
+      }
+    ]
+  },
+  {
+    "group": "AI & vision",
+    "items": [
+      {
         "name": "OpenCV",
         "icon": "opencv",
         "hex": "5C3EE8"
+      },
+      {
+        "name": "LLM agents & tool calling",
+        "icon": "anthropic",
+        "hex": "191919"
+      },
+      {
+        "name": "Natural language → SQL",
+        "short": "NL"
+      },
+      {
+        "name": "CLIP embeddings",
+        "short": "CL"
+      },
+      {
+        "name": "On-device object detection",
+        "short": "OD"
+      },
+      {
+        "name": "Evaluation sets",
+        "short": "Ev"
       }
     ]
   },
@@ -91,9 +178,9 @@
         "hex": "000000"
       },
       {
-        "name": "TanStack Query",
-        "icon": "reactquery",
-        "hex": "FF4154"
+        "name": "TanStack (Query · Router · Start)",
+        "icon": "tanstack",
+        "hex": "000000"
       },
       {
         "name": "Flutter",
@@ -101,7 +188,7 @@
         "hex": "02569B"
       },
       {
-        "name": "Qt / QML",
+        "name": "Qt / QML · PySide6",
         "icon": "qt",
         "hex": "41CD52"
       },
@@ -114,6 +201,48 @@
         "name": "Three.js",
         "icon": "threedotjs",
         "hex": "000000"
+      },
+      {
+        "name": "Vite",
+        "icon": "vite",
+        "hex": "646CFF"
+      },
+      {
+        "name": "shadcn/ui",
+        "icon": "shadcnui",
+        "hex": "000000"
+      },
+      {
+        "name": "Zustand",
+        "short": "Zu"
+      },
+      {
+        "name": "SwiftUI",
+        "icon": "swift",
+        "hex": "F05138"
+      },
+      {
+        "name": "MapLibre",
+        "icon": "maplibre",
+        "hex": "396CB2"
+      },
+      {
+        "name": "Leaflet",
+        "icon": "leaflet",
+        "hex": "199900"
+      },
+      {
+        "name": "Plotly.js",
+        "icon": "plotly",
+        "hex": "3F4F75"
+      },
+      {
+        "name": "WPF",
+        "short": "WPF"
+      },
+      {
+        "name": "SVG & generative art",
+        "short": "SVG"
       }
     ]
   },
@@ -159,6 +288,34 @@
         "name": "Firebase",
         "icon": "firebase",
         "hex": "DD2C00"
+      },
+      {
+        "name": "Node.js",
+        "icon": "nodedotjs",
+        "hex": "5FA04E"
+      },
+      {
+        "name": "Flask",
+        "icon": "flask",
+        "hex": "3BABC3"
+      },
+      {
+        "name": "gRPC",
+        "short": "gR"
+      },
+      {
+        "name": "Socket.IO",
+        "icon": "socketdotio",
+        "hex": "010101"
+      },
+      {
+        "name": "Cloudflare Workers",
+        "icon": "cloudflareworkers",
+        "hex": "F38020"
+      },
+      {
+        "name": "Cloudflare R2",
+        "short": "R2"
       }
     ]
   },
@@ -204,6 +361,34 @@
         "name": "Git",
         "icon": "git",
         "hex": "F05032"
+      },
+      {
+        "name": "Coolify",
+        "icon": "coolify",
+        "hex": "6B16ED"
+      },
+      {
+        "name": "Homebrew",
+        "icon": "homebrew",
+        "hex": "C98A1B"
+      },
+      {
+        "name": "CMake",
+        "icon": "cmake",
+        "hex": "064F8C"
+      },
+      {
+        "name": "pytest",
+        "icon": "pytest",
+        "hex": "0A9EDC"
+      },
+      {
+        "name": "Sanitizers (ASan · UBSan)",
+        "short": "San"
+      },
+      {
+        "name": "Zero-downtime migration",
+        "short": "0↓"
       }
     ]
   }

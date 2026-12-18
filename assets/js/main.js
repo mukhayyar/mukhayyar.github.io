@@ -35,7 +35,7 @@
     getJSON('/data/profile.json', {}),
     getJSON('/data/experience.json', []),
     getJSON('/data/eepisat.json', []),
-    getJSON('/data/projects.json?v=20261218l', []),
+    getJSON('/data/projects.json?v=20261218m', []),
     getJSON('/data/achievements.json', {}),
     getJSON('/data/postits.json', {}),
     getJSON('/blog/posts.json', []),

@@ -1,7 +1,7 @@
 /* Mission-control home page: project display, clocks, globe, windows. */
 (() => {
   'use strict';
-  const V = '20261218l';
+  const V = '20261218m';
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = (n) => String(n).padStart(2, '0');
@@ -36,6 +36,9 @@
     user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.500-6 8-6s8 2 8 6',
     mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M6 11a6 6 0 0 0 12 0 M12 17v4',
     arrow: 'M5 12h14 M13 6l6 6-6 6',
+    search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4',
+    play: 'M7 4l12 8-12 8V4z',
+    sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.500 1.500 M17.500 17.500L19 19 M19 5l-1.500 1.500 M6.500 17.500L5 19',
   };
   const ico = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[n] || ICO.spark}"/></svg>`;
   const hydrate = (root) => root.querySelectorAll('[data-ico]').forEach((e) => { e.innerHTML = ico(e.dataset.ico); e.classList.add('ico'); });
@@ -131,6 +134,59 @@
     });
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open.length) { const w = open[open.length - 1]; closeWin(w); dockBtn(w.id.slice(4))?.focus(); } });
+  /* ------------------------------------------------------------ search everything (⌘K) */
+  const pal = $('#pal'), palQ = $('#pal-q'), palList = $('#pal-list');
+  let palItems = [], palShown = [], palAt = 0;
+  const WINS = [['projects', 'Projects', 'app', 'work portfolio apps'], ['about', 'About me', 'user', 'bio who'], ['toolbox', 'Toolbox', 'code', 'skills stack tech'], ['services', 'Services', 'chip', 'hire offer'], ['pricing', 'Pricing', 'doc', 'price cost rates'], ['experience', 'Experience', 'pin', 'jobs work history cv'], ['awards', 'Awards & talks', 'trophy', 'competitions papers'], ['writing', 'Writing', 'doc', 'blog posts'], ['faq', 'Questions people ask', 'spark', 'faq'], ['contact', 'Contact', 'mail', 'email call hire']];
+  const palDraw = () => {
+    const q = palQ.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+    palShown = palItems.filter((it) => words.every((w) => it.hay.includes(w))).slice(0, q ? 40 : 14);
+    palAt = Math.min(palAt, Math.max(0, palShown.length - 1));
+    palList.innerHTML = palShown.map((it, i) => `<li role="option" data-i="${i}" class="${i === palAt ? 'is-on' : ''}" aria-selected="${i === palAt}"><i class="ico">${ico(it.icon)}</i><span><b>${esc(it.name)}</b>${it.sub ? `<em>${esc(it.sub)}</em>` : ''}</span><small>${esc(it.kind)}</small></li>`).join('') || '<li class="pal__none">Nothing matches. Try “flutter”, “rocket” or “pricing”.</li>';
+    $('#pal-n').textContent = `${palShown.length} of ${palItems.length}`;
+    palList.querySelector('.is-on')?.scrollIntoView({ block: 'nearest' });
+  };
+  const palOpen = () => { tourEnd(); pal.hidden = false; palQ.value = ''; palAt = 0; palDraw(); palQ.focus(); };
+  const palClose = () => { pal.hidden = true; };
+  const palRun = (it) => { if (!it) return; palClose(); it.run(); };
+  $('#pal-open').addEventListener('click', palOpen);
+  pal.addEventListener('pointerdown', (e) => { if (e.target === pal) palClose(); });
+  palQ.addEventListener('input', () => { palAt = 0; palDraw(); });
+  palList.addEventListener('click', (e) => { const li = e.target.closest('li[data-i]'); if (li) palRun(palShown[+li.dataset.i]); });
+  palList.addEventListener('pointermove', (e) => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== palAt) { palAt = +li.dataset.i; palList.querySelectorAll('li').forEach((x, i) => x.classList.toggle('is-on', i === palAt)); } });
+  addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); pal.hidden ? palOpen() : palClose(); return; }
+    if (!pal.hidden) {
+      if (e.key === 'Escape') { e.stopImmediatePropagation(); palClose(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); palAt = (palAt + (e.key === 'ArrowDown' ? 1 : -1) + palShown.length) % Math.max(1, palShown.length); palDraw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); palRun(palShown[palAt]); }
+      return;
+    }
+    if (typing) return;
+    if (!tourEl.hidden) { if (e.key === 'ArrowRight') tourStep(1); else if (e.key === 'ArrowLeft') tourStep(-1); else if (e.key === 'Escape') tourEnd(); else if (e.key === 'Enter') $('#tour-go').click(); return; }
+    if (!$('#win-projects').hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) show(cur + (e.key === 'ArrowRight' ? 1 : -1), true);
+  }, true);
+
+  /* ------------------------------------------------------------ guided tour: the camera visits each thing on the desk */
+  const tourEl = $('#tour');
+  let TOUR = [], tourAt = 0, tourT = null;
+  const TOUR_MS = 7000;
+  const tourShow = () => {
+    const st = TOUR[tourAt]; if (!st) return;
+    $('#tour-n').textContent = `Stop ${pad(tourAt + 1)} / ${pad(TOUR.length)} · ${st.from}`; $('#tour-t').textContent = st.title; $('#tour-d').textContent = st.text;
+    const bar = $('#tour-bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = still ? 'none' : `tour-bar ${TOUR_MS}ms linear forwards`;
+    dispatchEvent(new CustomEvent('deck:focus', { detail: { id: st.id } }));
+    clearTimeout(tourT); if (!still) tourT = setTimeout(() => (tourAt < TOUR.length - 1 ? tourStep(1) : tourEnd()), TOUR_MS);
+  };
+  const tourStep = (d) => { tourAt = (tourAt + d + TOUR.length) % TOUR.length; tourShow(); };
+  function tourEnd() { if (tourEl.hidden) return; clearTimeout(tourT); tourEl.hidden = true; document.documentElement.classList.remove('is-tour'); dispatchEvent(new CustomEvent('deck:focus', { detail: { id: null } })); }
+  const tourStart = () => { if (!TOUR.length) return; open.slice().forEach(closeWin); palClose(); tourAt = 0; tourEl.hidden = false; document.documentElement.classList.add('is-tour'); tourShow(); };
+  $('#tour-open').addEventListener('click', () => (tourEl.hidden ? tourStart() : tourEnd()));
+  $('#tour-next').addEventListener('click', () => tourStep(1)); $('#tour-prev').addEventListener('click', () => tourStep(-1)); $('#tour-x').addEventListener('click', tourEnd);
+  $('#tour-go').addEventListener('click', () => { const st = TOUR[tourAt]; tourEnd(); openWin(st.id, true); });
+  addEventListener('deck:open', tourEnd);
+
   const hashWin = () => { const id = location.hash.slice(1); if (id && $(`#win-${id}`)?.hidden) openWin(id); };
 
   /* ------------------------------------------------------------ data */
@@ -150,8 +206,8 @@
     }
 
     /* toolbox: every tool with its own mark, grouped by where it sits in a product */
-    const ROLE = { 'Languages': 'What I write in', 'Embedded & edge': 'Where it touches hardware', 'Apps & UI': 'What people see and use', 'Backend & data': 'What it runs on', 'Cloud & DevOps': 'How it ships and stays up' };
-    const GICO = { 'Languages': 'code', 'Embedded & edge': 'chip', 'Apps & UI': 'app', 'Backend & data': 'doc', 'Cloud & DevOps': 'globe' };
+    const ROLE = { 'Languages': 'What I write in', 'Embedded & edge': 'Where it touches hardware', 'AI & vision': 'What makes it smart', 'Apps & UI': 'What people see and use', 'Backend & data': 'What it runs on', 'Cloud & DevOps': 'How it ships and stays up' };
+    const GICO = { 'Languages': 'code', 'Embedded & edge': 'chip', 'AI & vision': 'spark', 'Apps & UI': 'app', 'Backend & data': 'doc', 'Cloud & DevOps': 'globe' };
     const total = tools.reduce((n, g) => n + g.items.length, 0);
     const hex = (v) => (/^[0-9a-f]{6}$/i.test(v || '') ? `#${v}` : '#1f1611');
     const slug = (v) => (/^[a-z0-9]+$/.test(v || '') ? v : '');
@@ -185,6 +241,34 @@
     const fDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     $('#w-wrt').innerHTML = `<div class="posts">${posts.map((p) => `<a class="post" href="/blog/${encodeURIComponent(p.slug)}/"><p class="post__d">${esc(fDay.format(new Date(p.date)))}</p><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><ul class="chips">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul><span class="post__go">Read <i class="ico">${ico('arrow')}</i></span></a>`).join('')}</div>
       <p class="note"><i class="ico">${ico('doc')}</i><span>Field notes from building things that fly. More on the <a href="/me/#writing">long profile</a>.</span></p>`;
+    /* everything searchable */
+    const goWin = (id) => () => openWin(id, true);
+    const podium = count(/^(1st|2nd|3rd) Place/);
+    palItems = [
+      ...WINS.map(([id, name, icon, kw]) => ({ name, kind: 'Page', icon, hay: `${name} ${kw}`.toLowerCase(), run: goWin(id) })),
+      { name: 'Take the tour', sub: 'The camera visits everything on the desk', kind: 'Action', icon: 'play', hay: 'take the tour guide walkthrough', run: tourStart },
+      { name: 'Switch the lights', sub: 'Day or night', kind: 'Action', icon: 'sun', hay: 'switch the lights day night dark mode lamp', run: () => dispatchEvent(new CustomEvent('deck:lights')) },
+      { name: 'Book a free intro call', sub: '30 minutes', kind: 'Action', icon: 'cal', hay: 'book a free intro call meeting hire', run: () => window.open('https://cal.com/tsaqif-mukhayyar/30min', '_blank', 'noopener') },
+      ...projects.map((p, i) => ({ name: p.name, sub: p.kind || p.tech, kind: 'Project', icon: p.url ? 'globe' : p.repo ? 'code' : 'app', hay: `${p.name} ${p.kind || ''} ${p.tech || ''} ${p.desc || ''}`.toLowerCase(), run: () => { show(i, true); openWin('projects', true); } })),
+      ...tools.flatMap((g) => g.items.map((t) => ({ name: t.name, sub: g.group, kind: 'Tool', icon: GICO[g.group] || 'code', hay: `${t.name} ${g.group}`.toLowerCase(), run: goWin('toolbox') }))),
+      ...all.map((x) => ({ name: x.title, sub: x.meta, kind: x.kind === 'talk' ? 'Paper / talk' : 'Award', icon: x.kind === 'talk' ? 'mic' : 'trophy', hay: `${x.title} ${x.meta} award`.toLowerCase(), run: goWin('awards') })),
+      ...exp.map((j) => ({ name: j.role, sub: `${j.company} · ${j.dates}`, kind: 'Role', icon: 'pin', hay: `${j.role} ${j.company} ${j.location}`.toLowerCase(), run: goWin('experience') })),
+      ...posts.map((p) => ({ name: p.title, sub: 'Article', kind: 'Writing', icon: 'doc', hay: `${p.title} ${(p.tags || []).join(' ')} ${p.excerpt || ''}`.toLowerCase(), run: () => { location.href = `/blog/${encodeURIComponent(p.slug)}/`; } })),
+    ];
+    const live = projects.filter((p) => p.url && !p.offline).length;
+    TOUR = [
+      { id: 'projects', from: 'the monitor', title: `${projects.length} projects, ${live} you can open right now`, text: 'Products I run, client systems in production and open source. The monitor cycles through the live ones.' },
+      { id: 'awards', from: 'the rocket', title: `${podium} podium finishes`, text: 'CanSat and rocket competitions in the USA and Turkey, plus papers at IEEE GCCE and IES.' },
+      { id: 'experience', from: 'the CanSat', title: `${exp.length} roles, from flight software to edge devices`, text: 'Remote deployment for device fleets, defense-app rebuilds, research in Japan.' },
+      { id: 'services', from: 'the circuit board', title: 'Three things I build for clients', text: 'Web and mobile apps, AI features, and modernising old systems. Firmware too, when it touches hardware.' },
+      { id: 'toolbox', from: 'the keyboard', title: `${total} tools, firmware to cloud`, text: 'Grouped by where each one sits in a product, with its real mark.' },
+      { id: 'pricing', from: 'the price card', title: 'Prices up front', text: 'From a $100 consult call to an MVP in 4–8 weeks. Every project starts with a free intro call.' },
+      { id: 'contact', from: 'the phone', title: 'One call away', text: 'Book 30 minutes, or email. I reply within a day from Surabaya (UTC+7).' },
+    ];
+    /* a fact under each label in the scene */
+    const FACT = { 'Projects': `${projects.length} projects · ${live} live`, 'Awards': `${podium} podiums · ${talks.length} papers & talks`, 'Experience': `${exp.length} roles`, 'Toolbox': `${total} tools`, 'Writing': `${posts.length} articles`, 'Services': 'Apps · AI · modernise', 'Pricing': 'from $100', 'FAQ': `${document.querySelectorAll('#win-faq details').length} answers`, 'About me': 'Surabaya · UTC+7', 'Contact': 'reply within a day', 'Light switch': 'day / night' };
+    const facts = () => document.querySelectorAll('.tag').forEach((t) => { const b = t.querySelector('b'); if (!b || t.querySelector('em')) return; const f = FACT[b.textContent]; if (f) b.insertAdjacentHTML('afterend', `<em>${esc(f)}</em>`); });
+    facts(); setTimeout(facts, 1500); setTimeout(facts, 5000);
     dispatchEvent(new CustomEvent('deck:ready', { detail: { projects } }));
     window.DECK = { projects, get index() { return cur; } };
     hashWin();
