@@ -127,7 +127,10 @@
   {
     "name": "AHD — Adaptive Hierarchical Detection",
     "desc": "On-device object detection for RPi 5. Two-phase framework with a scene-aware context DB: +0.87 avg detections vs a fixed COCO-80 baseline, 78.5% smaller class vocabulary, context switch 15 s → 300 ms. Paper at IEEE GCCE 2026.",
-    "tech": "Python · CLIP · COCO-80 · Places365 · Flask · React · ARM64 · Docker"
+    "tech": "Python · CLIP · COCO-80 · Places365 · Flask · React · ARM64 · Docker",
+    "repo": "https://github.com/mukhayyar/raspibotv2-kait2026",
+    "kind": "Research · open source",
+    "host": "github.com/mukhayyar/raspibotv2-kait2026"
   },
   {
     "name": "OptiControl NDT GUI",

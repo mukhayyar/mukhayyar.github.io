@@ -1,7 +1,7 @@
 /* Mission-control home page: project display, clocks, globe, windows. */
 (() => {
   'use strict';
-  const V = '20261218k';
+  const V = '20261218l';
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = (n) => String(n).padStart(2, '0');
