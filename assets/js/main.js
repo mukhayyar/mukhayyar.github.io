@@ -193,8 +193,24 @@
 
   function renderProjects(d) {
     const list = $('#projects-list');
-    d.projects = d.projects.filter((p) => !p.featured).concat(d.projects.filter((p) => p.featured));
-    const listed = d.projects.filter((p) => !p.featured);
+    // Projects with a screenshot are shown as cards ("Live now"); the rest stay in the numbered list.
+    const listed = d.projects.filter((p) => !p.featured && !p.shot);
+    const live = d.projects.filter((p) => !p.featured && p.shot);
+    d.projects = listed.concat(live, d.projects.filter((p) => p.featured));
+    const lives = $('#lives-list');
+    if (lives && live.length) {
+      $('#lives-head').hidden = false;
+      lives.innerHTML = live.map((p) => `<li class="live" data-reveal>
+        <a class="live__link" href="${esc(p.url)}" target="_blank" rel="noopener" data-cursor="Visit">
+          <span class="live__shot"><span class="live__bar" aria-hidden="true"><i></i><i></i><i></i><b class="mono">${esc(p.host || '')}</b></span>
+            <img src="${esc(p.shot)}" alt="Screenshot of ${esc(p.name)}" width="1280" height="800" loading="lazy" decoding="async"></span>
+          <span class="live__kind mono">${esc(p.kind || 'Live')}</span>
+          <span class="live__name">${esc(p.name)} <span class="live__arrow" aria-hidden="true">${ARROW}</span></span>
+          <span class="live__desc">${esc(p.desc)}</span>
+          <span class="live__tech mono">${NB(p.tech || '')}</span>
+        </a>
+      </li>`).join('');
+    }
     list.innerHTML = listed.map((p, i) => {
       const tag = p.url ? 'a' : 'div';
       const attrs = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener" data-cursor="Visit"` : ' data-cursor="none"';

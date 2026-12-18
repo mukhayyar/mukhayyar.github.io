@@ -18,10 +18,59 @@
     "url": "https://rekafab.mukhayyar.my.id"
   },
   {
+    "name": "PestaPix",
+    "kind": "My product · live",
+    "host": "pestapix.com",
+    "shot": "/assets/shots/pestapix.jpg",
+    "desc": "A disposable camera, RSVP and photobooth for events. Guests scan a QR code and their phone becomes a film camera with a limited roll; the host gets the album, the guest list and digital invitations in one place.",
+    "tech": "TanStack Start · Cloudflare Workers · Go · SQLite · R2",
+    "url": "https://pestapix.com"
+  },
+  {
+    "name": "undash",
+    "kind": "Open source · live",
+    "host": "agl.mukhayyar.my.id",
+    "shot": "/assets/shots/undash.jpg",
+    "desc": "Automotive Grade Linux booting in a browser tab: the real in-car OS images on a Linux kernel compiled to WebAssembly, with a driving simulator that feeds the dashboard through KUKSA and the CAN bus.",
+    "tech": "WebAssembly · Linux · JavaScript · Go · KUKSA · CAN · MapLibre",
+    "url": "https://agl.mukhayyar.my.id",
+    "repo": "https://github.com/mukhayyar/undash"
+  },
+  {
+    "name": "A-Raya Tour & Travel",
+    "kind": "Client · live",
+    "host": "umroharaya.com",
+    "shot": "/assets/shots/araya.jpg",
+    "desc": "The website of an umrah and hajj travel agency, and the tools its office runs on: an invoice tracker and a cashier point of sale.",
+    "tech": "React · TanStack · Hono · PostgreSQL · Docker",
+    "url": "https://umroharaya.com"
+  },
+  {
     "name": "PKM Explorer",
-    "desc": "A searchable database of 23,000+ funded PKM proposal titles from 9 years: smart search, campus and lecturer rankings, a map of 900+ campuses, trend analysis and title tips. The whole database runs in the browser.",
+    "desc": "A searchable database of 30,000+ funded PKM proposal titles from 10 years: smart search, campus and lecturer rankings, a map of 900+ campuses, trend analysis and title tips. The whole database runs in the browser.",
     "tech": "React · SQLite (WASM) · Leaflet · Vite · Cloudflare",
-    "url": "https://pkm.mukhayyar.my.id"
+    "url": "https://pkm.mukhayyar.my.id",
+    "kind": "My product · live",
+    "host": "pkm.mukhayyar.my.id",
+    "shot": "/assets/shots/pkm.jpg"
+  },
+  {
+    "name": "Vnansial",
+    "kind": "My product · live",
+    "host": "vnansial.mukhayyar.my.id",
+    "shot": "/assets/shots/vnansial.jpg",
+    "desc": "Free financial-health tools for Indonesians: a 0–100 health score, a check of whether an investment is licensed, honest loan-interest calculators, a portfolio view and an AI assistant that answers without jargon.",
+    "tech": "React · Vite · AI assistant with tool calling · market data",
+    "url": "https://vnansial.mukhayyar.my.id"
+  },
+  {
+    "name": "Taiwan Museums in 3D",
+    "kind": "Interactive · live",
+    "host": "museum.mukhayyar.my.id",
+    "shot": "/assets/shots/museum.jpg",
+    "desc": "An interactive 3D cultural experience: three of Taiwan's museums and 18 artefacts to explore in the browser, in several languages.",
+    "tech": "Vite · 3D on the web · i18n",
+    "url": "https://museum.mukhayyar.my.id"
   },
   {
     "name": "AHD — Adaptive Hierarchical Detection",
